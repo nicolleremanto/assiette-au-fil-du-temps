@@ -8,6 +8,7 @@ rupture de méthode FAO en 2010,France +0.1 % ; États-Unis -3.1 % ; Monde +1.2 
 teneurs physiquement possibles,0 valeur(s) impossible(s) sur 7793 aliments,ok,
 teneurs renseignées,97.2 % ; la moins connue : vitamine E (75 %),ok,
 classement d'aliments repères,9 justes sur 9,ok,
+classement relu à la main,"2 erreur(s) sur 75, soit 3 % [0 ; 9]",ok,"Syrups, malt, Potato pancakes"
 population représentée,220 millions d'adultes,ok,environ 200 à 230 millions d'adultes aux États-Unis sur la période
 variables d'intérêt complètes,0 valeur(s) manquante(s),ok,
 mortalité plausible,14.6 décès pour 1 000 personnes-années,ok,
@@ -15,6 +16,6 @@ les défunts étaient plus âgés,22 ans d'écart à l'entrée,ok,
 au moins deux grappes par strate,0 strate(s) à grappe unique sur 105,ok,
 cause renseignée pour chaque décès,0 décès sans cause,ok,comptés dans la mortalité toutes causes seulement
 témoin positif : le tabac tue,risque multiplié par 2.05 [1.81 ; 2.33],ok,
-extraits d'études retrouvés mot pour mot,29 sur 29,ok,
+extraits d'études retrouvés mot pour mot,30 sur 30,ok,
 séries de livres sans trou,0 série(s) incomplète(s),ok,
 comptes PubMed cohérents,"0 année(s) où la partie dépasse le tout, 0 manquante(s)",ok,

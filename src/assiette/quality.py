@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.stats import binomtest
 
 from . import analyse, config, features, litterature
 
@@ -85,6 +86,16 @@ def aliments_repere(alim: pd.DataFrame) -> dict:
                      OK if not faux else ECHEC, ", ".join(faux))
 
 
+def relecture(alim: pd.DataFrame, lue: pd.DataFrame) -> dict:
+    """Le classement automatique contre une relecture à la main d'aliments tirés au hasard."""
+    t = lue.merge(alim[["ndb", "niveau"]], on="ndb")
+    faux = t[t["niveau"] != t["relecture"]]
+    ic = binomtest(len(faux), len(t)).proportion_ci(method="exact")
+    return _controle("classement relu à la main", f"{len(faux)} erreur(s) sur {len(t)}, soit {100 * len(faux) / len(t):.0f} % "
+                     f"[{100 * ic.low:.0f} ; {100 * ic.high:.0f}]", OK if ic.high < 0.15 else ALERTE if ic.high < 0.3 else ECHEC,
+                     ", ".join(faux["description"]))
+
+
 def nhanes(p: pd.DataFrame) -> list[dict]:
     poids = p["poids"].sum() / 1e6
     manque = int(p[["age", "femme", "kcal", "rouge", "charcuterie", "satures_pct", "mois"]].isna().sum().sum())
@@ -113,7 +124,7 @@ def tabac_retrouve(p: pd.DataFrame) -> dict:
 
 
 def citations(resumes: str | None, versionnees: pd.DataFrame | None = None) -> dict:
-    v = versionnees if resumes is None else litterature.verifier(resumes)
+    v = litterature.relire(versionnees) if resumes is None else litterature.verifier(resumes)
     faux = v[~v["trouve"]]
     return _controle("extraits d'études retrouvés mot pour mot", f"{len(v) - len(faux)} sur {len(v)}",
                      OK if faux.empty else ECHEC, ", ".join(faux["source"]))
@@ -134,6 +145,7 @@ def controler_tout(d: dict) -> pd.DataFrame:
               unicite(d["aliments"], ["fdc_id"], "des aliments"),
               postes_ranges(d["regime"]), *regime_contre_macro(d["regime"], d["macro"]), rupture_fao(d["viande"]),
               energie_calculee(d["sr_legacy"]), couverture_nutriments(d["aliments"]), aliments_repere(d["aliments"]),
+              relecture(d["aliments"], d["relecture"]),
               *nhanes(d["adultes"]), tabac_retrouve(d["adultes"]), citations(d.get("resumes"), d.get("citations")),
               *series_discours(d["ngrams"], d["pubmed"])]
     return pd.DataFrame(lignes)

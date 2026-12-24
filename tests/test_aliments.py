@@ -25,6 +25,16 @@ LEG, FRU, VIA, CER = ("Vegetables and Vegetable Products", "Fruits and Fruit Jui
     ("Frankfurter, beef", "Sausages and Luncheon Meats", ULTRA),
     ("Vegetarian meatloaf or patties", "Legumes and Legume Products", ULTRA),
     ("Salt, table", "Spices and Herbs", None),
+    ("Potatoes, microwaved, cooked, in skin, skin with salt", LEG, BRUT),
+    ("Potatoes, canned, cooked, with salt", LEG, TRANSFORME),          # la conserve compte, pas le sel
+    ("Nuts, almonds, dry roasted, with salt added", "Nut and Seed Products", TRANSFORME),
+    ("Chicken, broilers or fryers, leg, meat only, cooked, fried", "Poultry Products", BRUT),
+    ("Chicken, broilers or fryers, leg, meat and skin, cooked, fried, batter", "Poultry Products", TRANSFORME),
+    ("Fish, fish sticks, frozen, prepared", "Finfish and Shellfish Products", ULTRA),
+    ("Potatoes, mashed, dehydrated, prepared from flakes without milk", LEG, ULTRA),
+    ("Cocoa, dry powder, unsweetened", "Sweets", TRANSFORME),
+    ("Crackers, matzo, plain", "Baked Products", TRANSFORME),
+    ("Candies, fudge, vanilla, prepared-from-recipe", "Sweets", TRANSFORME),
 ])
 def test_degre_de_transformation(description, categorie, attendu):
     assert features.transformation(description, categorie) == attendu

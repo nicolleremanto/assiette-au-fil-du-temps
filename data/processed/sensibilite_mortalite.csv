@@ -41,6 +41,12 @@ jamais fumeurs,accident,charcuterie,0.66316,0.41516,1.05931,-0.41074,0.23896,38
 50 ans et plus,cardiovasculaire,charcuterie,1.02445,0.90939,1.15406,0.02415,0.06078,1056
 50 ans et plus,accident,rouge,1.18693,0.7321,1.92434,0.17137,0.24654,57
 50 ans et plus,accident,charcuterie,0.67955,0.44743,1.03207,-0.38633,0.21321,57
+sans les 80 ans et plus,toutes causes,rouge,1.03965,0.93943,1.15056,0.03888,0.05172,2551
+sans les 80 ans et plus,toutes causes,charcuterie,0.95532,0.88479,1.03148,-0.04571,0.03913,2551
+sans les 80 ans et plus,cardiovasculaire,rouge,1.21429,0.96656,1.52551,0.19416,0.11641,685
+sans les 80 ans et plus,cardiovasculaire,charcuterie,1.06148,0.92423,1.21913,0.05967,0.07065,685
+sans les 80 ans et plus,accident,rouge,1.47694,1.12623,1.93687,0.38997,0.13832,81
+sans les 80 ans et plus,accident,charcuterie,1.00626,0.71596,1.41426,0.00624,0.17366,81
 "grammes bruts, sans rapporter à l'énergie",toutes causes,rouge,1.01918,0.936,1.10975,0.019,0.04344,3756
 "grammes bruts, sans rapporter à l'énergie",toutes causes,charcuterie,0.93565,0.86884,1.0076,-0.06651,0.0378,3756
 "grammes bruts, sans rapporter à l'énergie",cardiovasculaire,rouge,1.23346,1.01727,1.4956,0.20983,0.09832,1132

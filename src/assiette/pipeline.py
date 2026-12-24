@@ -25,6 +25,7 @@ def charger(nom: str) -> pd.DataFrame:
 def charger_tout() -> dict:
     d = {n: charger(n) for n in TABLES}
     d["aliments"] = features.aliments(d["sr_legacy"])
+    d["relecture"] = pd.read_csv(config.PROCESSED / "relecture_transformation.csv")
     resumes = config.RAW / "pubmed" / "resumes.txt"
     if resumes.exists():
         d["resumes"] = resumes.read_text(encoding="utf-8")
@@ -84,6 +85,7 @@ def resultats(d: dict) -> dict:
         "substitutions": lignes(pd.concat([analyse.substitutions(p, c) for c in ("toutes causes", "accident")])), "profil": lignes(analyse.profil(p)),
         "satures": analyse.satures(p), "hemoglobine": analyse.hemoglobine(p),
         "echange": lignes(analyse.echange(p, analyse.compositions(sr))),
+        "echange_maigre": lignes(analyse.echange(p, analyse.compositions(sr, analyse.ALIMENTS_MAIGRES))),
         "reperes": lignes(analyse.reperes(d["ngrams"], d["viande"])),
         "correlations": lignes(analyse.correlations(d["ngrams"], d["viande"])),
         "cadrage": lignes(analyse.cadrage(d["pubmed"]).iloc[[7, 17, 27, 37, 47, 57]]),
@@ -119,7 +121,7 @@ def main(arguments=None) -> int:
         elif etape == "robustesse":
             robustesse.mortalite(d["adultes"]).round(5).to_csv(config.PROCESSED / "sensibilite_mortalite.csv", index=False)
             robustesse.densite(d["sr_legacy"]).round(3).to_csv(config.PROCESSED / "sensibilite_densite.csv", index=False)
-            robustesse.injection(d["adultes"], repetitions=40).to_csv(config.PROCESSED / "injection.csv", index=False)
+            robustesse.injection(d["adultes"], repetitions=500).round(4).to_csv(config.PROCESSED / "injection.csv", index=False)
         elif etape == "figures":
             from . import viz
             viz.tout()

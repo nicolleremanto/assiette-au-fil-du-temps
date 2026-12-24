@@ -29,12 +29,15 @@ _HORS_CHAMP = {"Baby Foods", "Fats and Oils", "Spices and Herbs", "Quality Contr
 _ULTRA_CATEGORIES = {"Fast Foods", "Snacks", "Sweets", "Sausages and Luncheon Meats", "Baked Products",
                      "Breakfast Cereals"}
 _BRUT = re.compile(r"^(cereals, (oats, regular|corn grits, (white|yellow), regular)|snacks, popcorn, air-popped)", re.I)
-_MAISON = re.compile(r"^(honey|syrups, maple|sugars|molasses)|prepared from recipe|homemade|home-prepared", re.I)
+_MAISON = re.compile(r"^(honey|syrups, maple|sugars|molasses)|prepared[ -]from[ -]recipe|homemade|home-prepared|"
+                     # Un seul ingrédient, même vendu dans une catégorie de produits industriels.
+                     r"^cocoa, dry powder, unsweetened|^baking chocolate, unsweetened|^crackers, matzo, (plain|whole)|"
+                     r"^cereals ready-to-eat, wheat germ, toasted, plain|^fish, tuna salad", re.I)
 _ULTRA = re.compile(
     r"ready-to-eat|nugget|(?<!not )breaded|imitation|meatless|veggie|vegetarian (meatloaf|fillets|stew)|textured|protein isolate|"
     r"pasteurized process|cheese food|cheese spread|substitute|flavor|instant|low calorie sweetener|"
     r"french fried|hash brown|puffs|granules|mix\b|formulated|surimi|fruit, low ?fat|fruit variety|"
-    r"ice cream|frozen novelties|artificial|sweetener|restructured|turkey roll|chocolate", re.I)
+    r"fish sticks|potatoes, mashed, dehydrated|peanut spread|yeast extract spread|ice cream|frozen novelties|artificial|sweetener|restructured|turkey roll|chocolate", re.I)
 _TRANSFORME = re.compile(
     r"canned|cured|smoked|pickled|salted|kippered|syrup|sweetened|cheese|juice|sauce|corned|dried beef|"
     r"\bjam|jerky|in oil|oil roasted|honey roasted|fried|with salt|salt added|enriched|unenriched|degermed|"
@@ -42,9 +45,9 @@ _TRANSFORME = re.compile(
     r"\bpaste\b|puree|sauerkraut|kimchi|cream|butter\b|relish|bacon|ham\b|pasta|noodles|\bbread\b|souffle|wheat gluten|"
     r"water added|with added solution|water product", re.I)
 # Ce qu'on fait en cuisine n'est pas une transformation industrielle : saler l'eau, sauter à la poêle.
-_CUISINE = re.compile(r"unsweetened, frozen|without salt|no salt added|pan-fried|stir-fried|not breaded|"
-                      r"without added solution|(?<=drained), with salt|(?<=boiled), with salt|"
-                      r"(?<=skin), with salt|(?<=cooked), with salt|(?<=baked), with salt|(?<=steamed), with salt", re.I)
+_CUISINE = re.compile(r"unsweetened, frozen|without salt|no salt added|not breaded|without added solution|"
+                      r"(pan-|stir-|fast |soaked and )fried|cooked, fried(, flour)?$|"
+                      r"(?:(?<=cooked)|(?<=boiled)|(?<=baked,)).{0,45}?with salt(?! added)|(?<=drained), with salt", re.I)
 
 
 def transformation(description: str, categorie: str) -> str | None:

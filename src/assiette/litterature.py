@@ -7,6 +7,7 @@ le contrôle de qualité.
 
 from __future__ import annotations
 
+import hashlib
 import re
 
 import pandas as pd
@@ -65,6 +66,8 @@ CONSTATS = pd.DataFrame([
     ("27617709", "Kearns 2016", "The SRF's funding and role was not disclosed."),
     ("24228658", "Oppenheimer 2014", "the second containing a conciliatory statement about coronary heart disease and "
                                      "meat consumption"),
+    ("24228658", "Oppenheimer 2014", "it was lack of scientific consensus on these factors, not simply political "
+                                     "acquiescence, that allowed special interests to secure changes"),
     ("10478272", "Kromhout 1999", "Keys started the Seven Countries Study"),
 ], columns=["pmid", "source", "extrait"])
 
@@ -79,6 +82,8 @@ CHRONOLOGIE = pd.DataFrame([
     (2010, "Méta-analyse : pas de lien saturées-cœur", -1, "https://pubmed.ncbi.nlm.nih.gov/20071648/"),
     (2015, "Le CIRC classe charcuterie et viande rouge", +1, "https://www.iarc.who.int/wp-content/uploads/2018/07/pr240_E.pdf"),
     (2019, "NutriRECS : « continuez comme avant »", -1, "https://pubmed.ncbi.nlm.nih.gov/31569235/"),
+    (2026, "Recommandations américaines : viande rouge réhabilitée", -1, "https://nutritionsource.hsph.harvard.edu/2026/01/09/"
+     "dietary-guidelines-for-americans-2025-2030-progress-on-added-sugar-protein-hype-saturated-fat-contradictions/"),
 ], columns=["annee", "evenement", "portee", "source"])
 
 
@@ -90,6 +95,17 @@ def _normaliser(texte: str) -> str:
     return re.sub(r"\s+", " ", texte.replace("\u2009", " ").replace("\xa0", " "))
 
 
+def empreinte(extrait: str) -> str:
+    return hashlib.sha256(_normaliser(extrait).encode()).hexdigest()[:16]
+
+
+def extraits() -> pd.DataFrame:
+    """Tous les extraits cités, avec leur empreinte."""
+    t = pd.concat([RISQUES[["pmid", "etude", "extrait"]].rename(columns={"etude": "source"}), CONSTATS],
+                  ignore_index=True)
+    return t.assign(empreinte=t["extrait"].map(empreinte))
+
+
 def verifier(resumes: str) -> pd.DataFrame:
     """Chaque extrait se trouve-t-il mot pour mot dans le résumé de la bonne étude ?"""
     par_pmid = {}
@@ -97,9 +113,13 @@ def verifier(resumes: str) -> pd.DataFrame:
         m = re.search(r"^PMID: (\d+)", bloc, re.M)
         if m:
             par_pmid[m.group(1)] = _normaliser(bloc)
-    lignes = []
-    for t, nom in ((RISQUES, "etude"), (CONSTATS, "source")):
-        for r in t.itertuples():
-            lignes.append({"pmid": r.pmid, "source": getattr(r, nom),
-                           "trouve": _normaliser(r.extrait) in par_pmid.get(r.pmid, "")})
-    return pd.DataFrame(lignes)
+    t = extraits()
+    t["trouve"] = [_normaliser(r.extrait) in par_pmid.get(r.pmid, "") for r in t.itertuples()]
+    return t[["pmid", "source", "empreinte", "trouve"]]
+
+
+def relire(versionnees: pd.DataFrame) -> pd.DataFrame:
+    """Sans les résumés, on se fie au contrôle versionné, mais seulement pour les extraits inchangés."""
+    verifies = set(versionnees.loc[versionnees["trouve"], "empreinte"])
+    t = extraits()
+    return t.assign(trouve=t["empreinte"].isin(verifies))[["pmid", "source", "empreinte", "trouve"]]

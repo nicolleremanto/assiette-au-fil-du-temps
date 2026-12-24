@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.stats import pearsonr
 
 from . import config, cox, features
 
@@ -231,13 +232,18 @@ ALIMENTS_ECHANGE = {
     "poisson": "Fish, salmon, Atlantic, wild, cooked, dry heat",
     "légumineuses": "Lentils, mature seeds, cooked, boiled, without salt",
 }
+# Autres représentants des mêmes rayons : le résultat dépend du morceau et du poisson choisis.
+ALIMENTS_MAIGRES = ALIMENTS_ECHANGE | {
+    "viande rouge": "Beef, ground, 95% lean meat / 5% fat, patty, cooked, broiled",
+    "poisson": "Fish, cod, Atlantic, cooked, dry heat",
+}
 
 
-def compositions(sr: pd.DataFrame) -> pd.DataFrame:
+def compositions(sr: pd.DataFrame, choix: dict | None = None) -> pd.DataFrame:
     """Teneurs pour 100 g des aliments échangés dans la simulation."""
     colonnes = {"energie": "kcal", "proteines": "proteines_g", "satures": "satures_g", "fer": "fer_mg",
                 "zinc": "zinc_mg", "vitamine B12": "b12_ug", "fibres": "fibres_g"}
-    t = pd.DataFrame({k: features._trouver(sr, v)[list(colonnes)] for k, v in ALIMENTS_ECHANGE.items()}).T
+    t = pd.DataFrame({k: features._trouver(sr, v)[list(colonnes)] for k, v in (choix or ALIMENTS_ECHANGE).items()}).T
     return t.rename(columns=colonnes).astype(float).rename_axis("aliment").reset_index()
 
 
@@ -307,10 +313,14 @@ def correlations(n: pd.DataFrame, viande: pd.DataFrame) -> pd.DataFrame:
         s = g.set_index("annee")["frequence"]
         t = pd.concat([lisser(s), lisser(boeuf)], axis=1, keys=["mot", "boeuf"]).dropna()
         dt = pd.concat([np.log(s.where(s > 0)).diff(), boeuf.diff()], axis=1, keys=["mot", "boeuf"]).dropna()
+        r = pearsonr(dt["mot"], dt["boeuf"])
         lignes.append({"expression": mot, "temoin": mot in config.NGRAMS_PLACEBO,
-                       "niveau": float(t["mot"].corr(t["boeuf"])),
-                       "variations": float(dt["mot"].corr(dt["boeuf"])), "annees": len(t)})
-    return pd.DataFrame(lignes).sort_values("niveau", ignore_index=True)
+                       "niveau": float(t["mot"].corr(t["boeuf"])), "variations": float(r.statistic),
+                       "p_variations": float(r.pvalue), "annees": len(t)})
+    t = pd.DataFrame(lignes)
+    # Seize mots testés : on multiplie la probabilité par seize (Bonferroni) avant de s'étonner.
+    t["p_corrige"] = (t["p_variations"] * len(t)).clip(upper=1)
+    return t.sort_values("niveau", ignore_index=True)
 
 
 def cadrage(pubmed: pd.DataFrame) -> pd.DataFrame:
@@ -319,7 +329,9 @@ def cadrage(pubmed: pd.DataFrame) -> pd.DataFrame:
     s = pd.DataFrame(index=t.index)
     for c in ("viande_rouge", "satures", "poisson_consommation"):
         s[f"{c}_100k"] = 1e5 * t[c] / t["total"]
-    for c in ("viande_rouge", "poisson_consommation"):
-        s[f"{c}_risque"] = (t[f"{c}_risque"].rolling(5, center=True, min_periods=3).sum()
-                            / t[c].rolling(5, center=True, min_periods=3).sum().where(lambda v: v >= 20))
+    parts = {"viande_rouge_risque": "viande_rouge", "poisson_consommation_risque": "poisson_consommation",
+             "viande_rouge_cancer": "viande_rouge", "viande_rouge_coeur": "viande_rouge"}
+    for partie, c in parts.items():
+        s[partie] = (t[partie].rolling(5, center=True, min_periods=3).sum()
+                     / t[c].rolling(5, center=True, min_periods=3).sum().where(lambda v: v >= 20))
     return s.reset_index()

@@ -49,6 +49,8 @@ def _habiller(fig, titre: str, sous_titre: str, source: str) -> None:
     largeur = int(fig.get_figwidth() * 13.5)
     haut = fig.get_figheight() * 72
     sous = textwrap.wrap(sous_titre, largeur)
+    if len(sous) > 1 and len(sous[-1]) < 0.35 * largeur:      # pas de mot isolé sur la dernière ligne
+        sous = textwrap.wrap(sous_titre, int(0.8 * largeur))
     y = haut + 14 * len(sous) + 12
     fig.text(0.01, y / haut, titre, fontsize=13, fontweight="bold", va="bottom")
     fig.text(0.01, (y - 5) / haut, "\n".join(sous), fontsize=9.5, color=ENCRE2, va="top")
@@ -58,8 +60,8 @@ def _habiller(fig, titre: str, sous_titre: str, source: str) -> None:
 def _haltere(ax, noms, avant, apres, etiquettes, couleurs=(GRIS, BLEU)):
     y = np.arange(len(noms))[::-1]
     ax.hlines(y, np.minimum(avant, apres), np.maximum(avant, apres), color="#dddddd", lw=2.5, zorder=1)
-    ax.scatter(avant, y, s=48, color=couleurs[0], edgecolor="white", label=etiquettes[0], zorder=2)
-    ax.scatter(apres, y, s=48, color=couleurs[1], edgecolor="white", label=etiquettes[1], zorder=3)
+    ax.scatter(avant, y, s=84, color=couleurs[0], edgecolor="white", label=etiquettes[0], zorder=2)
+    ax.scatter(apres, y, s=40, color=couleurs[1], edgecolor="white", label=etiquettes[1], zorder=3)
     ax.set_yticks(y, noms, color=ENCRE)
     ax.tick_params(axis="y", length=0)
     ax.grid(axis="y", visible=False)
@@ -227,7 +229,7 @@ def ajustements(t: pd.DataFrame):
         ax.margins(x=0.09)
     axes[0].set_yticks(np.arange(len(noms))[::-1], noms, color=ENCRE)
     axes[0].tick_params(axis="y", length=0)
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside upper right", ncols=2, fontsize=9)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower right", ncols=2, fontsize=9)
     _habiller(fig, "Dans l'enquête américaine, pas de lien visible avec la mortalité totale",
               "Risque associé à chaque aliment à mesure qu'on tient compte du reste (cumulatif, de haut en bas) ; "
               "1 = aucun lien ; traits : intervalles à 95 %", CDC)
@@ -252,7 +254,7 @@ def temoins(t: pd.DataFrame):
     axes[0].tick_params(axis="y", length=0)
     _habiller(fig, "Signal d'alarme : manger de la viande rouge « prédit » aussi les morts par accident",
               "Même modèle pour chaque cause de décès. En bleu, le témoin négatif : aucun mécanisme ne relie "
-              "l'assiette aux accidents, le lien trahit donc un mode de vie mal corrigé (ou le hasard)", CDC)
+              "l'assiette aux accidents. Mode de vie mal corrigé ou hasard, ce lien empêche de conclure pour les autres", CDC)
     return fig
 
 
@@ -262,13 +264,13 @@ def injection(t: pd.DataFrame, lam: float):
     ax.annotate("mesure parfaite", (1.62, 1.62), xytext=(-6, 4), textcoords="offset points", ha="right", color=ENCRE2)
     ax.plot(t["effet_reel"], t["rr_retrouve"], color=BLEU, lw=2, marker="o", ms=8, mec="white")
     for r in t.itertuples():
-        ax.annotate(f"détecté {100 * r.part_detectee:.0f} %", (r.effet_reel, r.rr_retrouve), xytext=(0, -16),
+        ax.annotate(f"vu {100 * r.part_detectee:.0f} fois sur 100", (r.effet_reel, r.rr_retrouve), xytext=(0, -16),
                     textcoords="offset points", ha="left" if r.effet_reel > 1 else "center", fontsize=8.5)
     ax.set(xlabel="effet réel introduit (rapport de risque par 100 g/j)", ylabel="effet retrouvé par le modèle",
            ylim=(0.88, 2.05), xlim=(0.93, 2.16))
     _habiller(fig, "Un effet réel modeste passerait inaperçu : deux jours de menus en disent trop peu",
               f"Décès simulés avec un effet connu sur la consommation habituelle, dont les rappels ne "
-              f"captent que {100 * lam:.0f}\u00a0% de la variance ; part des simulations où l'effet est détecté", CDC)
+              f"captent que {100 * lam:.0f}\u00a0% de la variance ; {t['simulations'].iloc[0]} simulations par effet, avec le modèle complet", CDC)
     return fig
 
 
@@ -318,7 +320,8 @@ def echange(t: pd.DataFrame):
     axes[0].margins(x=0.28)
     _habiller(fig, "Moitié moins de viande rouge : un peu moins de saturées, un peu moins de zinc et de B12",
               f"Femmes américaines de 20 à 50 ans : variation de la part concernée si la moitié de leur viande rouge "
-              f"({_fr(base['grammes_retires'], 0)} g par jour en moyenne) est remplacée, gramme pour gramme", CDC)
+              f"({_fr(base['grammes_retires'], 0)} g par jour en moyenne) est remplacée, gramme pour gramme. Bœuf haché à 20 % de gras, "
+              f"blanc de poulet, saumon, lentilles", CDC)
     return fig
 
 
@@ -384,29 +387,35 @@ def correlations(t: pd.DataFrame):
     axes[0].legend(loc="lower left", fontsize=9)
     _habiller(fig, "« Parking » prédit la baisse du bœuf aussi bien que « graisses saturées »",
               "Corrélation, de 1961 à 2022, entre la fréquence d'un mot dans les livres en anglais et la consommation "
-              "de bœuf : à gauche elle ne prouve rien, à droite elle s'effondre",
+              "de bœuf. À gauche les tendances se ressemblent toutes ; à droite, une fois les tendances ôtées, presque plus rien",
               "Données : Google Books Ngram, FAO via Our World in Data. Calculs de l'auteur.")
     return fig
 
 
 def cadrage(t: pd.DataFrame):
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 3.7), layout="constrained")
+    fig, (a, b, d) = plt.subplots(1, 3, figsize=(12, 3.7), layout="constrained")
     for c, couleur, mot in (("viande_rouge", ORANGE, "viande rouge"), ("satures", BLEU, "graisses saturées")):
         s = t.set_index("annee")[f"{c}_100k"].rolling(3, center=True, min_periods=2).mean()
         a.plot(s.index, s, color=couleur, lw=2, label=mot)
     a.set_title("articles pour 100 000 publiés", loc="left", fontsize=10.5)
     a.legend(loc="upper left")
     for c, couleur, mot in (("viande_rouge", ORANGE, "viande rouge"),
-                            ("poisson_consommation", VERT, "consommation de poisson (comparaison)")):
+                            ("poisson_consommation", VERT, "poisson (comparaison)")):
         s = 100 * t.set_index("annee")[f"{c}_risque"]
         b.plot(s.index, s, color=couleur, lw=2, label=mot)
     b.set_title("part qui parle de risque ou de maladie (%)", loc="left", fontsize=10.5)
     b.set(ylim=(0, 100), xlim=a.get_xlim())
     b.legend(loc="lower right")
-    for ax in (a, b):
+    for c, couleur, mot in (("viande_rouge_cancer", ORANGE, "cancer"), ("viande_rouge_coeur", BLEU, "cœur, cholestérol")):
+        s = 100 * t.set_index("annee")[c]
+        d.plot(s.index, s, color=couleur, lw=2, label=mot)
+    d.set_title("viande rouge : part qui parle de... (%)", loc="left", fontsize=10.5)
+    d.set(ylim=(0, 100), xlim=a.get_xlim())
+    d.legend(loc="upper left")
+    for ax in (a, b, d):
         ax.grid(axis="x", visible=False)
     _habiller(fig, "La recherche s'est emparée de la viande rouge surtout après 1990",
-              "Articles de PubMed dont le titre ou le résumé contient l'expression ; à droite, moyenne sur cinq ans, "
+              "Articles de PubMed dont le titre ou le résumé contient l'expression ; au centre et à droite, moyenne sur cinq ans, "
               "quand il y a au moins vingt articles", "Données : PubMed (NCBI). Calculs de l'auteur.")
     return fig
 

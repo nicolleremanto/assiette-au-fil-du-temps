@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 import pandas as pd
+from scipy.stats import binomtest
 
 from . import analyse, config, features
 
 
 def mortalite(p: pd.DataFrame, causes=("toutes causes", "cardiovasculaire", "accident")) -> pd.DataFrame:
-    """Le modèle principal refait de onze façons, sur les mêmes issues."""
+    """Le modèle principal refait de douze façons, sur les mêmes issues."""
     x = analyse.exposition(p).join(analyse.covariables(p))
     base = analyse.covariables(p)
     sain = (p["maladie_cardiaque"] == 0) & (p["cancer_ancien"] == 0) & (p["diabete"] == 0)
@@ -26,6 +29,8 @@ def mortalite(p: pd.DataFrame, causes=("toutes causes", "cardiovasculaire", "acc
         "jamais fumeurs": (x.drop(columns=["fumeur", "ancien_fumeur"]),
                            (p["fumeur"] == 0) & (p["ancien_fumeur"] == 0), True),
         "50 ans et plus": (x, p["age"] >= 50, True),
+        # L'enquête code « 80 » toute personne de 80 ans et plus : leur âge exact est inconnu.
+        "sans les 80 ans et plus": (x, p["age"] < 80, True),
         "grammes bruts, sans rapporter à l'énergie": (analyse.exposition(absolu).join(base), tout, True),
         "consommations extrêmes ramenées au 99ᵉ centile": (analyse.exposition(plafond).join(base), tout, True),
         "sans ajuster sur le reste de l'assiette": (
@@ -42,7 +47,7 @@ def mortalite(p: pd.DataFrame, causes=("toutes causes", "cardiovasculaire", "acc
     return pd.DataFrame(lignes)
 
 
-def densite(sr: pd.DataFrame, tirages: int = 400) -> pd.DataFrame:
+def densite(sr: pd.DataFrame, tirages: int = 1000) -> pd.DataFrame:
     """L'écart entre aliments bruts et transformés, selon la façon de le mesurer."""
     t = features.aliments(sr)
     propres = [n for n in features.NOMS_NUTRIMENTS if n not in features.ENRICHIS]
@@ -67,32 +72,35 @@ def densite(sr: pd.DataFrame, tirages: int = 400) -> pd.DataFrame:
                       for nom, (d, m) in variantes.items()], ignore_index=True)
 
 
+def _simuler(p, x, dose, lam, effet, graine) -> tuple[float, bool, int]:
+    rng = np.random.default_rng(graine)
+    # Régression vers la moyenne : l'habitude la plus probable sachant deux jours de rappel.
+    habitude = dose.mean() + lam * (dose - dose.mean()) + rng.normal(0, np.sqrt(lam * (1 - lam)) * dose.std(), len(dose))
+    age = p["age"].to_numpy(float)
+    b, a = 0.087, 6e-5         # loi de Gompertz : le risque de décès double tous les huit ans environ
+    duree = np.log1p(-np.log(rng.random(len(age))) * b / (a * np.exp(b * age + np.log(effet) * habitude))) / b * 12
+    simule = p.assign(deces=(duree <= p["mois"]).astype(int), mois=np.maximum(np.minimum(duree, p["mois"]), 0.01))
+    v = analyse.mortalite(simule, x).rapport("rouge")
+    return v["rr"], v["bas"] > 1, v["evenements"]
+
+
 def injection(p: pd.DataFrame, effets=(1.0, 1.10, 1.3, 1.6, 2.0), repetitions: int = 12,
-              graine: int = config.GRAINE) -> pd.DataFrame:
+              graine: int = config.GRAINE, processus: int | None = None) -> pd.DataFrame:
     """Si la viande rouge avait vraiment cet effet, l'enquête le verrait-elle ?
 
     On garde les vraies personnes, on tire leur consommation habituelle (inconnue) autour de ce
-    qu'elles ont déclaré, et on simule des décès avec un effet choisi. L'estimation retrouvée
-    mesure ce que l'erreur de déclaration efface.
+    qu'elles ont déclaré, et on simule des décès avec un effet choisi. Le modèle ajusté est le modèle
+    principal, avec poids, grappes et covariables : sans eux, l'erreur serait sous-estimée et la
+    puissance surestimée. « bas » et « haut » donnent l'incertitude due au nombre de simulations.
     """
-    rng = np.random.default_rng(graine)
-    lam = analyse.attenuation(p, "rouge")
-    dose = (p["rouge"] / config.PORTION_ROUGE).to_numpy()
-    # Régression vers la moyenne : l'habitude la plus probable sachant deux jours de rappel.
-    residu = np.sqrt(lam * (1 - lam)) * dose.std()
-    x = pd.DataFrame({"rouge": dose, "femme": p["femme"]})
-    age = p["age"].to_numpy(float)
+    x = analyse.exposition(p).join(analyse.covariables(p))
+    dose, lam = (p["rouge"] / config.PORTION_ROUGE).to_numpy(), analyse.attenuation(p, "rouge")
     lignes = []
-    for effet in effets:
-        for r in range(repetitions):
-            habitude = dose.mean() + lam * (dose - dose.mean()) + rng.normal(0, residu, len(dose))
-            # Loi de Gompertz : le risque de décès double tous les huit ans environ.
-            b, a = 0.087, 6e-5
-            h = a * np.exp(b * age + np.log(effet) * habitude)
-            duree = np.log1p(-np.log(rng.random(len(age))) * b / h) / b * 12
-            sortie = np.minimum(duree, p["mois"])
-            m = analyse.cox.ajuster(x, age * 12, age * 12 + np.maximum(sortie, 0.01), duree <= p["mois"].to_numpy())
-            v = m.rapport("rouge")
-            lignes.append({"effet_reel": effet, "rr": v["rr"], "detecte": v["bas"] > 1, "deces": v["evenements"]})
-    return (pd.DataFrame(lignes).groupby("effet_reel")
-            .agg(rr_retrouve=("rr", "mean"), part_detectee=("detecte", "mean"), deces=("deces", "mean")).reset_index())
+    with ProcessPoolExecutor(processus) as pool:
+        for i, effet in enumerate(effets):
+            taches = [pool.submit(_simuler, p, x, dose, lam, effet, (graine, i, r)) for r in range(repetitions)]
+            rr, vu, deces = (np.array(v) for v in zip(*(t.result() for t in taches)))
+            ic = binomtest(int(vu.sum()), repetitions).proportion_ci(method="wilson")
+            lignes.append({"effet_reel": effet, "rr_retrouve": rr.mean(), "part_detectee": vu.mean(), "bas": ic.low,
+                           "haut": ic.high, "deces": deces.mean(), "simulations": repetitions})
+    return pd.DataFrame(lignes)

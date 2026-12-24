@@ -1,19 +1,19 @@
 niveau,ecart_pct,bas,haut,denrees,variante
-transformé,-31.07,-36.233,-25.852,1905,mesure principale (pour 100 kcal)
-ultra-transformé,-30.411,-37.656,-21.976,1905,mesure principale (pour 100 kcal)
-transformé,-20.914,-27.327,-14.469,1905,pour 100 g
-ultra-transformé,-11.613,-20.053,-3.458,1905,pour 100 g
-transformé,-34.516,-40.008,-29.482,1817,minéraux jamais ajoutés seulement
-ultra-transformé,-41.388,-47.119,-35.065,1817,minéraux jamais ajoutés seulement
-transformé,-30.63,-37.014,-24.004,1638,sans les aliments enrichis
-ultra-transformé,-32.744,-40.878,-24.032,1638,sans les aliments enrichis
-transformé,-32.09,-37.717,-25.87,1905,sans plafond à 100 %
-ultra-transformé,-31.432,-39.054,-22.796,1905,sans plafond à 100 %
-transformé,-36.835,-42.656,-30.537,1893,nutriment médian au lieu du moyen
-ultra-transformé,-30.37,-37.85,-22.542,1893,nutriment médian au lieu du moyen
-transformé,-34.872,-40.822,-29.447,1914,"farine, riz blanc et jus classés bruts (NOVA)"
-ultra-transformé,-31.245,-36.891,-24.651,1914,"farine, riz blanc et jus classés bruts (NOVA)"
-transformé,-27.822,-34.376,-21.117,1528,sans les légumes
-ultra-transformé,-24.874,-31.788,-16.75,1528,sans les légumes
-transformé,-29.209,-34.783,-22.714,1594,sans les viandes
-ultra-transformé,-21.812,-32.465,-9.843,1594,sans les viandes
+transformé,-30.766,-36.972,-24.631,1897,mesure principale (pour 100 kcal)
+ultra-transformé,-31.361,-38.028,-23.756,1897,mesure principale (pour 100 kcal)
+transformé,-20.398,-26.458,-13.831,1897,pour 100 g
+ultra-transformé,-12.665,-20.102,-4.163,1897,pour 100 g
+transformé,-35.162,-40.79,-28.243,1809,minéraux jamais ajoutés seulement
+ultra-transformé,-42.206,-47.668,-35.477,1809,minéraux jamais ajoutés seulement
+transformé,-30.213,-36.596,-22.968,1632,sans les aliments enrichis
+ultra-transformé,-34.095,-42.519,-25.327,1632,sans les aliments enrichis
+transformé,-31.449,-37.841,-24.919,1897,sans plafond à 100 %
+ultra-transformé,-31.888,-39.139,-23.572,1897,sans plafond à 100 %
+transformé,-36.63,-42.84,-30.176,1885,nutriment médian au lieu du moyen
+ultra-transformé,-31.121,-38.486,-22.484,1885,nutriment médian au lieu du moyen
+transformé,-34.515,-39.927,-28.245,1906,"farine, riz blanc et jus classés bruts (NOVA)"
+ultra-transformé,-32.326,-38.85,-25.148,1906,"farine, riz blanc et jus classés bruts (NOVA)"
+transformé,-27.675,-34.461,-21.046,1527,sans les légumes
+ultra-transformé,-26.466,-33.79,-18.896,1527,sans les légumes
+transformé,-28.592,-34.707,-21.777,1588,sans les viandes
+ultra-transformé,-23.923,-33.947,-11.811,1588,sans les viandes

@@ -88,9 +88,31 @@ def test_temoin_positif():
 
 def test_citation_introuvable():
     assert quality.citations("rien")["statut"] == quality.ECHEC
-    v = pd.DataFrame({"pmid": ["1"], "source": ["a"], "trouve": [True]})
-    assert quality.citations(None, v)["statut"] == quality.OK
     assert len(litterature.pmids()) >= 20
+
+
+def test_citation_modifiee_apres_le_controle(monkeypatch):
+    """Sans les résumés, un extrait retouché ne doit pas profiter du contrôle passé."""
+    v = litterature.extraits().assign(trouve=True)
+    assert quality.citations(None, v)["statut"] == quality.OK
+    retouche = litterature.CONSTATS.copy()
+    retouche.loc[0, "extrait"] += " or so"
+    monkeypatch.setattr(litterature, "CONSTATS", retouche)
+    assert quality.citations(None, v)["statut"] == quality.ECHEC
+
+
+def test_calories_manquantes_ailleurs():
+    """Un pays non étudié, mal agrégé à la source, est signalé sans bloquer."""
+    plus = lambda t, v: pd.concat([t, t[t["lieu"] == "France"].assign(lieu="Niger", valeur=lambda d: d["valeur"] * v)])
+    assert quality.regime_contre_macro(plus(regime(), 1), plus(macro(), 1))[1]["statut"] == quality.OK
+    assert quality.regime_contre_macro(plus(regime(), 0.5), plus(macro(), 1))[1]["statut"] == quality.ALERTE
+
+
+def test_relecture():
+    lue = pd.DataFrame({"ndb": range(75), "description": "x", "relecture": features.BRUT})
+    assert quality.relecture(lue.rename(columns={"relecture": "niveau"}), lue)["statut"] == quality.OK
+    faux = lue.assign(relecture=[features.ULTRA] * 40 + [features.BRUT] * 35).assign(niveau=features.BRUT)
+    assert quality.relecture(faux[["ndb", "niveau"]], faux.drop(columns="niveau"))["statut"] == quality.ECHEC
 
 
 def test_series_discours():

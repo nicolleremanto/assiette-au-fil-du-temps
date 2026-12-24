@@ -1,30 +1,31 @@
-pmid,source,trouve
-28446499,Schwingshackl,True
-28446499,Schwingshackl,True
-22412075,Pan (Harvard),True
-22412075,Pan (Harvard),True
-39174161,Li (InterConnect),True
-39174161,Li (InterConnect),True
-28407090,Vieira,True
-26268692,de Souza,True
-26268692,de Souza,True
-20071648,Siri-Tarino,True
-32827219,Hooper (Cochrane),True
-27071971,Ramsden (Minnesota),True
-15637215,Davis 2004,True
-34651542,Mayer 2022,True
-19013359,Fan 2008,True
-24867639,Loladze 2014,True
-31105044,Hall 2019,True
-27880062,Haider 2018,True
-31484644,Tong 2019 (IDM),True
-31484644,Tong 2019 (AVC),True
-30958719,Guasch-Ferré 2019,True
-12716665,Mensink 2003,True
-28620111,Sacks 2017 (AHA),True
-36216940,Lescinsky 2022,True
-31569235,Johnston 2019 (NutriRECS),True
-31569213,Zeraatkar 2019,True
-27617709,Kearns 2016,True
-24228658,Oppenheimer 2014,True
-10478272,Kromhout 1999,True
+pmid,source,empreinte,trouve
+28446499,Schwingshackl,5e0668551a1fd050,True
+28446499,Schwingshackl,a9b27d155781d273,True
+22412075,Pan (Harvard),b65790be032a2dc4,True
+22412075,Pan (Harvard),bc68ab71c3131db6,True
+39174161,Li (InterConnect),08ace4a3a3923d7d,True
+39174161,Li (InterConnect),5a092702ee468ea0,True
+28407090,Vieira,f53f501c8bb2058a,True
+26268692,de Souza,552548013aad4cc9,True
+26268692,de Souza,32a8f963ccccd7c2,True
+20071648,Siri-Tarino,44c0a0ee730eeb40,True
+32827219,Hooper (Cochrane),c0eac0133f9f0dd6,True
+27071971,Ramsden (Minnesota),67e917732c8cbd3b,True
+15637215,Davis 2004,cdb0fab5c8b41933,True
+34651542,Mayer 2022,b0a5795ba6567c99,True
+19013359,Fan 2008,343879163de92503,True
+24867639,Loladze 2014,aff496b86e73d46d,True
+31105044,Hall 2019,4ae7cb874f0b359d,True
+27880062,Haider 2018,c878ec8b6460c702,True
+31484644,Tong 2019 (IDM),5cd786f05af67544,True
+31484644,Tong 2019 (AVC),42c34c2ac29c78f6,True
+30958719,Guasch-Ferré 2019,8d7adb919bd9b782,True
+12716665,Mensink 2003,e6e250b7df640f73,True
+28620111,Sacks 2017 (AHA),284799b391fac363,True
+36216940,Lescinsky 2022,4b586f9ba2353bdc,True
+31569235,Johnston 2019 (NutriRECS),9526a2e65a3307d9,True
+31569213,Zeraatkar 2019,026447e6646de551,True
+27617709,Kearns 2016,55f2e6cfa221b793,True
+24228658,Oppenheimer 2014,14844b578211b6e5,True
+24228658,Oppenheimer 2014,b9b21e057c3ca001,True
+10478272,Kromhout 1999,d85afad1f9e4ce2e,True

@@ -79,6 +79,9 @@ NGRAMS_PLACEBO = ["computer", "airport", "jogging", "plastic", "camera", "elevat
 RISQUE = "(risk[tiab] OR cancer[tiab] OR mortality[tiab] OR disease[tiab])"
 PUBMED = {"total": "all[sb]", "viande_rouge": '"red meat"[tiab]',
           "viande_rouge_risque": f'"red meat"[tiab] AND {RISQUE}',
+          "viande_rouge_cancer": '"red meat"[tiab] AND (cancer[tiab] OR carcinoma[tiab] OR tumor[tiab])',
+          "viande_rouge_coeur": '"red meat"[tiab] AND (cardiovascular[tiab] OR coronary[tiab] OR heart[tiab] '
+                                'OR cholesterol[tiab])',
           "satures": '("saturated fat"[tiab] OR "saturated fats"[tiab])',
           "poisson_consommation": '"fish consumption"[tiab]',
           "poisson_consommation_risque": f'"fish consumption"[tiab] AND {RISQUE}'}
