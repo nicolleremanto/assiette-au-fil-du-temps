@@ -1,0 +1,1770 @@
+{
+ "regime": [
+  {
+   "lieu": "France",
+   "famille": "Céréales",
+   "kcal_avant": 921.6276633333333,
+   "kcal_apres": 868.8632533333333,
+   "part_avant": 29.112291764705013,
+   "part_apres": 25.646375876079894,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Féculents et légumineuses",
+   "kcal_avant": 229.36650333333333,
+   "kcal_apres": 102.31666333333334,
+   "part_avant": 7.245208484671011,
+   "part_apres": 3.0200973469254193,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Fruits, légumes, noix",
+   "kcal_avant": 207.21037333333334,
+   "kcal_apres": 236.21998999999997,
+   "part_avant": 6.545342642315708,
+   "part_apres": 6.972543296936569,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Sucres",
+   "kcal_avant": 309.7479333333333,
+   "kcal_apres": 373.4333066666666,
+   "part_avant": 9.784289868318512,
+   "part_apres": 11.022690752173535,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Huiles végétales",
+   "kcal_avant": 198.10271,
+   "kcal_apres": 390.90664,
+   "part_avant": 6.257650591823503,
+   "part_apres": 11.538453932116399,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Viande rouge",
+   "kcal_avant": 339.52668,
+   "kcal_apres": 271.35998333333333,
+   "part_avant": 10.72493824058171,
+   "part_apres": 8.00977611102114,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Volaille",
+   "kcal_avant": 41.894686666666665,
+   "kcal_apres": 97.98,
+   "part_avant": 1.323365595624244,
+   "part_apres": 2.8920913604045326,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Lait, œufs, poisson",
+   "kcal_avant": 385.31531666666666,
+   "kcal_apres": 498.4633166666667,
+   "part_avant": 12.17130557869616,
+   "part_apres": 14.713221592266333,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Graisses animales",
+   "kcal_avant": 201.71595,
+   "kcal_apres": 318.7299766666667,
+   "part_avant": 6.3717852920726825,
+   "part_apres": 9.408003794852062,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "France",
+   "famille": "Alcool et divers",
+   "kcal_avant": 331.26034333333337,
+   "kcal_apres": 229.58665,
+   "part_avant": 10.463821941191467,
+   "part_apres": 6.7767459372241206,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Céréales",
+   "kcal_avant": 614.7031433333333,
+   "kcal_apres": 796.3533733333334,
+   "part_avant": 21.152642632666304,
+   "part_apres": 20.619110346598557,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Féculents et légumineuses",
+   "kcal_avant": 129.33647666666667,
+   "kcal_apres": 132.13000000000002,
+   "part_avant": 4.45061701728544,
+   "part_apres": 3.4210981472865583,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Fruits, légumes, noix",
+   "kcal_avant": 160.70612666666668,
+   "kcal_apres": 265.7000033333333,
+   "part_avant": 5.5300827775605566,
+   "part_apres": 6.8794807321403075,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Sucres",
+   "kcal_avant": 529.6303666666666,
+   "kcal_apres": 585.81001,
+   "part_avant": 18.22519047610101,
+   "part_apres": 15.167740406212973,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Huiles végétales",
+   "kcal_avant": 329.56093666666663,
+   "kcal_apres": 836.1367133333333,
+   "part_avant": 11.340571127056336,
+   "part_apres": 21.64917702916021,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Viande rouge",
+   "kcal_avant": 280.76177333333334,
+   "kcal_apres": 287.2333433333333,
+   "part_avant": 9.661335753107114,
+   "part_apres": 7.437020046292216,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Volaille",
+   "kcal_avant": 66.29658333333333,
+   "kcal_apres": 202.55334666666667,
+   "part_avant": 2.281341734178076,
+   "part_apres": 5.2444931431773645,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Lait, œufs, poisson",
+   "kcal_avant": 476.2473766666667,
+   "kcal_apres": 483.35002000000003,
+   "part_avant": 16.388220350960662,
+   "part_apres": 12.514855505282076,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Graisses animales",
+   "kcal_avant": 201.68590666666668,
+   "kcal_apres": 133.71000333333333,
+   "part_avant": 6.940244171570595,
+   "part_apres": 3.4620074523374416,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "United States",
+   "famille": "Alcool et divers",
+   "kcal_avant": 117.10605,
+   "kcal_apres": 139.23334,
+   "part_avant": 4.0297539595139185,
+   "part_apres": 3.6050171915122937,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Céréales",
+   "kcal_avant": 952.6975133333334,
+   "kcal_apres": 1218.4178866666668,
+   "part_avant": 46.40163957108902,
+   "part_apres": 41.927067947222184,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Féculents et légumineuses",
+   "kcal_avant": 258.4702366666667,
+   "kcal_apres": 228.82345333333333,
+   "part_avant": 12.588930477731221,
+   "part_apres": 7.874060764219047,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Fruits, légumes, noix",
+   "kcal_avant": 99.99418666666668,
+   "kcal_apres": 242.22547,
+   "part_avant": 4.870270095149749,
+   "part_apres": 8.335238550233331,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Sucres",
+   "kcal_avant": 195.42819333333333,
+   "kcal_apres": 235.44975000000002,
+   "part_avant": 9.518434195712677,
+   "part_apres": 8.102078748542837,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Huiles végétales",
+   "kcal_avant": 156.37646666666666,
+   "kcal_apres": 392.4405566666666,
+   "part_avant": 7.616399058583753,
+   "part_apres": 13.504300999407816,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Viande rouge",
+   "kcal_avant": 99.36955333333333,
+   "kcal_apres": 139.03186666666667,
+   "part_avant": 4.839846996115921,
+   "part_apres": 4.7842358392406075,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Volaille",
+   "kcal_avant": 11.398523333333335,
+   "kcal_apres": 67.50810999999999,
+   "part_avant": 0.5551711471413535,
+   "part_apres": 2.3230265625055537,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Lait, œufs, poisson",
+   "kcal_avant": 151.82881666666665,
+   "kcal_apres": 246.61969666666664,
+   "part_avant": 7.394903344317487,
+   "part_apres": 8.486448608822394,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Graisses animales",
+   "kcal_avant": 71.42214,
+   "kcal_apres": 65.42226000000001,
+   "part_avant": 3.4786533514508173,
+   "part_apres": 2.2512502239974523,
+   "de": 1961,
+   "a": 2024
+  },
+  {
+   "lieu": "World",
+   "famille": "Alcool et divers",
+   "kcal_avant": 56.169219999999996,
+   "kcal_apres": 70.10219333333333,
+   "part_avant": 2.73575176270801,
+   "part_apres": 2.4122917558087926,
+   "de": 1961,
+   "a": 2024
+  }
+ ],
+ "viande": {
+  "France": {
+   "1961": {
+    "boeuf": 28.21051,
+    "porc": 25.62257,
+    "ovins": 2.24222,
+    "volaille": 10.9049,
+    "rouge": 56.0753
+   },
+   "1976": {
+    "boeuf": 30.56962,
+    "porc": 33.6366,
+    "ovins": 3.51801,
+    "volaille": 14.8438,
+    "rouge": 67.72423
+   },
+   "1991": {
+    "boeuf": 34.35557,
+    "porc": 33.78729,
+    "ovins": 4.38667,
+    "volaille": 21.55448,
+    "rouge": 72.52953
+   },
+   "2006": {
+    "boeuf": 25.68493,
+    "porc": 30.78803,
+    "ovins": 3.30904,
+    "volaille": 20.01371,
+    "rouge": 59.782000000000004
+   },
+   "2024": {
+    "boeuf": 21.24,
+    "porc": 31.76,
+    "ovins": 2.21,
+    "volaille": 28.05,
+    "rouge": 55.21
+   }
+  },
+  "États-Unis": {
+   "1961": {
+    "boeuf": 42.51991,
+    "porc": 28.56323,
+    "ovins": 2.17654,
+    "volaille": 16.95845,
+    "rouge": 73.25968
+   },
+   "1976": {
+    "boeuf": 58.89143,
+    "porc": 25.58538,
+    "ovins": 0.82114,
+    "volaille": 22.8516,
+    "rouge": 85.29795
+   },
+   "1991": {
+    "boeuf": 43.23184,
+    "porc": 28.7377,
+    "ovins": 0.70165,
+    "volaille": 41.12688,
+    "rouge": 72.67119
+   },
+   "2006": {
+    "boeuf": 42.71407,
+    "porc": 29.0637,
+    "ovins": 0.52385,
+    "volaille": 53.36237,
+    "rouge": 72.30162
+   },
+   "2024": {
+    "boeuf": 38.21,
+    "porc": 29.06,
+    "ovins": 0.68,
+    "volaille": 55.67,
+    "rouge": 67.95
+   }
+  },
+  "Monde": {
+   "1961": {
+    "boeuf": 9.32763,
+    "porc": 7.97523,
+    "ovins": 1.90928,
+    "volaille": 2.86392,
+    "rouge": 19.212139999999998
+   },
+   "1976": {
+    "boeuf": 11.33845,
+    "porc": 10.02485,
+    "ovins": 1.55064,
+    "volaille": 4.71119,
+    "rouge": 22.913940000000004
+   },
+   "1991": {
+    "boeuf": 10.07026,
+    "porc": 12.77468,
+    "ovins": 1.71116,
+    "volaille": 7.80839,
+    "rouge": 24.5561
+   },
+   "2006": {
+    "boeuf": 9.30158,
+    "porc": 14.33024,
+    "ovins": 1.82156,
+    "volaille": 12.15018,
+    "rouge": 25.45338
+   },
+   "2024": {
+    "boeuf": 9.36629,
+    "porc": 14.82665,
+    "ovins": 2.29175,
+    "volaille": 17.41732,
+    "rouge": 26.48469
+   }
+  }
+ },
+ "aliments": {
+  "total": 5635,
+  "denrees": 1932,
+  "par_niveau": {
+   "peu transformé": 3099,
+   "ultra-transformé": 1530,
+   "transformé": 1006
+  }
+ },
+ "ecart_transformation": [
+  {
+   "niveau": "transformé",
+   "ecart_pct": -31.070342573272292,
+   "bas": -36.31977806934699,
+   "haut": -25.25741932416561,
+   "denrees": 1905
+  },
+  {
+   "niveau": "ultra-transformé",
+   "ecart_pct": -30.41141486554376,
+   "bas": -36.90155547112497,
+   "haut": -21.813665983993236,
+   "denrees": 1905
+  }
+ ],
+ "ecart_mineraux": [
+  {
+   "niveau": "transformé",
+   "ecart_pct": -34.51598941585643,
+   "bas": -40.429005131572836,
+   "haut": -28.85081090828816,
+   "denrees": 1817
+  },
+  {
+   "niveau": "ultra-transformé",
+   "ecart_pct": -41.38786298514581,
+   "bas": -47.11589001860689,
+   "haut": -35.165415630101734,
+   "denrees": 1817
+  }
+ ],
+ "paires": {
+  "nombre": 24,
+  "en_baisse": 20,
+  "ratio_median": 0.5962787608879607,
+  "ratio_sodium_median": 9.40281690140845
+ },
+ "pertes": [
+  {
+   "nutriment": "vitamine C",
+   "ratio": 0.2826086956521739,
+   "part_en_baisse": 0.9473684210526315,
+   "paires": 19
+  },
+  {
+   "nutriment": "folates",
+   "ratio": 0.438082143065921,
+   "part_en_baisse": 0.875,
+   "paires": 24
+  },
+  {
+   "nutriment": "vitamine A",
+   "ratio": 0.4860203340595497,
+   "part_en_baisse": 0.8181818181818182,
+   "paires": 22
+  },
+  {
+   "nutriment": "vitamine B1",
+   "ratio": 0.4864864864864865,
+   "part_en_baisse": 0.875,
+   "paires": 24
+  },
+  {
+   "nutriment": "vitamine B6",
+   "ratio": 0.4999376208595845,
+   "part_en_baisse": 0.7916666666666666,
+   "paires": 24
+  },
+  {
+   "nutriment": "vitamine B2",
+   "ratio": 0.5072725486672023,
+   "part_en_baisse": 0.8333333333333334,
+   "paires": 24
+  },
+  {
+   "nutriment": "magnésium",
+   "ratio": 0.5468907488803683,
+   "part_en_baisse": 0.7083333333333334,
+   "paires": 24
+  },
+  {
+   "nutriment": "vitamine B12",
+   "ratio": 0.5480682839173405,
+   "part_en_baisse": 0.7142857142857143,
+   "paires": 7
+  },
+  {
+   "nutriment": "potassium",
+   "ratio": 0.5976651910164312,
+   "part_en_baisse": 0.7916666666666666,
+   "paires": 24
+  },
+  {
+   "nutriment": "vitamine B3",
+   "ratio": 0.6200469222058709,
+   "part_en_baisse": 0.9166666666666666,
+   "paires": 24
+  },
+  {
+   "nutriment": "zinc",
+   "ratio": 0.6542017638561919,
+   "part_en_baisse": 0.7083333333333334,
+   "paires": 24
+  },
+  {
+   "nutriment": "calcium",
+   "ratio": 0.7145561977516014,
+   "part_en_baisse": 0.625,
+   "paires": 24
+  },
+  {
+   "nutriment": "fer",
+   "ratio": 0.7789399182132746,
+   "part_en_baisse": 0.625,
+   "paires": 24
+  },
+  {
+   "nutriment": "cuivre",
+   "ratio": 0.8620101179798212,
+   "part_en_baisse": 0.5833333333333334,
+   "paires": 24
+  },
+  {
+   "nutriment": "sélénium",
+   "ratio": 0.8988234865593356,
+   "part_en_baisse": 0.6818181818181818,
+   "paires": 22
+  },
+  {
+   "nutriment": "vitamine E",
+   "ratio": 0.9732793522267206,
+   "part_en_baisse": 0.5,
+   "paires": 22
+  }
+ ],
+ "evolution": [
+  {
+   "nutriment": "vitamine B1",
+   "aliments": 282,
+   "inchanges": 0.7411347517730497,
+   "reanalyses": 73,
+   "ratio": 0.86364,
+   "bas": 0.775,
+   "haut": 1.02143
+  },
+  {
+   "nutriment": "fer",
+   "aliments": 283,
+   "inchanges": 0.7243816254416962,
+   "reanalyses": 78,
+   "ratio": 0.91667,
+   "bas": 0.84243,
+   "haut": 1.06579
+  },
+  {
+   "nutriment": "cuivre",
+   "aliments": 270,
+   "inchanges": 0.7333333333333333,
+   "reanalyses": 72,
+   "ratio": 0.92857,
+   "bas": 0.82803,
+   "haut": 1.0591499999999998
+  },
+  {
+   "nutriment": "potassium",
+   "aliments": 281,
+   "inchanges": 0.7508896797153025,
+   "reanalyses": 70,
+   "ratio": 0.931505,
+   "bas": 0.90856,
+   "haut": 0.9646
+  },
+  {
+   "nutriment": "vitamine B3",
+   "aliments": 282,
+   "inchanges": 0.74822695035461,
+   "reanalyses": 71,
+   "ratio": 0.94586,
+   "bas": 0.88385,
+   "haut": 1.05927
+  },
+  {
+   "nutriment": "vitamine B2",
+   "aliments": 282,
+   "inchanges": 0.74822695035461,
+   "reanalyses": 71,
+   "ratio": 0.95556,
+   "bas": 0.89532,
+   "haut": 1.17213
+  },
+  {
+   "nutriment": "vitamine C",
+   "aliments": 283,
+   "inchanges": 0.773851590106007,
+   "reanalyses": 64,
+   "ratio": 0.9565600000000001,
+   "bas": 0.8189,
+   "haut": 1.080999125
+  },
+  {
+   "nutriment": "vitamine B6",
+   "aliments": 269,
+   "inchanges": 0.7397769516728625,
+   "reanalyses": 70,
+   "ratio": 0.99861,
+   "bas": 0.90196,
+   "haut": 1.17339
+  },
+  {
+   "nutriment": "eau",
+   "aliments": 283,
+   "inchanges": 0.950530035335689,
+   "reanalyses": 14,
+   "ratio": 1.0226250000000001,
+   "bas": 0.964815,
+   "haut": 1.03908
+  },
+  {
+   "nutriment": "proteines",
+   "aliments": 283,
+   "inchanges": 0.7243816254416962,
+   "reanalyses": 78,
+   "ratio": 1.0391949999999999,
+   "bas": 0.963535,
+   "haut": 1.0947114999999996
+  },
+  {
+   "nutriment": "calcium",
+   "aliments": 283,
+   "inchanges": 0.7491166077738516,
+   "reanalyses": 71,
+   "ratio": 1.09091,
+   "bas": 0.90909,
+   "haut": 1.14286
+  },
+  {
+   "nutriment": "magnésium",
+   "aliments": 280,
+   "inchanges": 0.7785714285714286,
+   "reanalyses": 62,
+   "ratio": 1.093075,
+   "bas": 0.92,
+   "haut": 1.14754
+  },
+  {
+   "nutriment": "zinc",
+   "aliments": 268,
+   "inchanges": 0.746268656716418,
+   "reanalyses": 68,
+   "ratio": 1.129165,
+   "bas": 1.04762,
+   "haut": 1.2071450000000001
+  }
+ ],
+ "evolution_seche": [
+  {
+   "nutriment": "vitamine B1",
+   "aliments": 282,
+   "inchanges": 0.7411347517730497,
+   "reanalyses": 73,
+   "ratio": 0.88433,
+   "bas": 0.79692,
+   "haut": 0.96437
+  },
+  {
+   "nutriment": "fer",
+   "aliments": 283,
+   "inchanges": 0.7243816254416962,
+   "reanalyses": 78,
+   "ratio": 0.9027000000000001,
+   "bas": 0.83895,
+   "haut": 1.01847
+  },
+  {
+   "nutriment": "cuivre",
+   "aliments": 270,
+   "inchanges": 0.7333333333333333,
+   "reanalyses": 72,
+   "ratio": 0.9309449999999999,
+   "bas": 0.84166,
+   "haut": 1.05368
+  },
+  {
+   "nutriment": "potassium",
+   "aliments": 281,
+   "inchanges": 0.7508896797153025,
+   "reanalyses": 70,
+   "ratio": 0.93123,
+   "bas": 0.88889,
+   "haut": 0.980035
+  },
+  {
+   "nutriment": "vitamine C",
+   "aliments": 283,
+   "inchanges": 0.773851590106007,
+   "reanalyses": 64,
+   "ratio": 0.975235,
+   "bas": 0.83275,
+   "haut": 1.09573
+  },
+  {
+   "nutriment": "vitamine B3",
+   "aliments": 282,
+   "inchanges": 0.74822695035461,
+   "reanalyses": 71,
+   "ratio": 0.98111,
+   "bas": 0.88375,
+   "haut": 1.09697
+  },
+  {
+   "nutriment": "vitamine B6",
+   "aliments": 269,
+   "inchanges": 0.7397769516728625,
+   "reanalyses": 70,
+   "ratio": 0.9937,
+   "bas": 0.9557391249999999,
+   "haut": 1.15835
+  },
+  {
+   "nutriment": "vitamine B2",
+   "aliments": 282,
+   "inchanges": 0.74822695035461,
+   "reanalyses": 71,
+   "ratio": 1.00773,
+   "bas": 0.92011,
+   "haut": 1.16239
+  },
+  {
+   "nutriment": "magnésium",
+   "aliments": 280,
+   "inchanges": 0.7785714285714286,
+   "reanalyses": 62,
+   "ratio": 1.026125,
+   "bas": 0.9334651250000001,
+   "haut": 1.17359
+  },
+  {
+   "nutriment": "calcium",
+   "aliments": 283,
+   "inchanges": 0.7491166077738516,
+   "reanalyses": 71,
+   "ratio": 1.04853,
+   "bas": 0.92857,
+   "haut": 1.2
+  },
+  {
+   "nutriment": "proteines",
+   "aliments": 283,
+   "inchanges": 0.7243816254416962,
+   "reanalyses": 78,
+   "ratio": 1.07577,
+   "bas": 1.016858625,
+   "haut": 1.11524575
+  },
+  {
+   "nutriment": "eau",
+   "aliments": 283,
+   "inchanges": 0.950530035335689,
+   "reanalyses": 14,
+   "ratio": 1.12037,
+   "bas": 0.81295,
+   "haut": 1.232295
+  },
+  {
+   "nutriment": "zinc",
+   "aliments": 268,
+   "inchanges": 0.746268656716418,
+   "reanalyses": 68,
+   "ratio": 1.19334,
+   "bas": 1.02257,
+   "haut": 1.304665
+  }
+ ],
+ "aliments_compares": 283,
+ "population": {
+  "personnes examinées ou interrogées": 70190,
+  "20 ans et plus": 39749,
+  "suivi de mortalité disponible": 38085,
+  "hors grossesse": 37388,
+  "premier rappel alimentaire fiable": 34574,
+  "énergie déclarée entre 500 et 6000 kcal": 34343
+ },
+ "suivi_median_ans": 7.416666666666667,
+ "deces": 3756,
+ "ajustements": [
+  {
+   "cause": "toutes causes",
+   "modele": "âge, sexe, énergie",
+   "aliment": "rouge",
+   "rr": 1.0572654994933024,
+   "bas": 0.9691504857778035,
+   "haut": 1.1533919167586342,
+   "beta": 0.055685857460024094,
+   "erreur": 0.044398590065771175,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "âge, sexe, énergie",
+   "aliment": "charcuterie",
+   "rr": 1.0253680425906222,
+   "bas": 0.9638385112422657,
+   "haut": 1.090825496701754,
+   "beta": 0.025051614083693583,
+   "erreur": 0.031573026503299594,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "+ milieu social",
+   "aliment": "rouge",
+   "rr": 1.0274712764032832,
+   "bas": 0.9418871954486816,
+   "haut": 1.1208319095270163,
+   "beta": 0.027100712158854946,
+   "erreur": 0.04437269070903946,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "+ milieu social",
+   "aliment": "charcuterie",
+   "rr": 0.9774606768450811,
+   "bas": 0.921046298173221,
+   "haut": 1.0373304541513466,
+   "beta": -0.02279721622327279,
+   "erreur": 0.03033048893184449,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "+ tabac, alcool, activité",
+   "aliment": "rouge",
+   "rr": 1.0025773866727175,
+   "bas": 0.9222381287495058,
+   "haut": 1.0899152669283239,
+   "beta": 0.0025740709078039916,
+   "erreur": 0.04261524772886939,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "+ tabac, alcool, activité",
+   "aliment": "charcuterie",
+   "rr": 0.9563245753232285,
+   "bas": 0.8989831674233197,
+   "haut": 1.017323490036494,
+   "beta": -0.04465790961611888,
+   "erreur": 0.03154747894731661,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "+ reste de l'assiette",
+   "aliment": "rouge",
+   "rr": 1.0168713646471952,
+   "bas": 0.9328323770416518,
+   "haut": 1.1084814353450327,
+   "beta": 0.016730623960504506,
+   "erreur": 0.0440103971567749,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "+ reste de l'assiette",
+   "aliment": "charcuterie",
+   "rr": 0.9476717872087878,
+   "bas": 0.8901162274528381,
+   "haut": 1.0089489311316726,
+   "beta": -0.0537470526982053,
+   "erreur": 0.03196743849009433,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "+ corpulence et maladies",
+   "aliment": "rouge",
+   "rr": 1.0116426994475674,
+   "bas": 0.9281510856847363,
+   "haut": 1.102644781792762,
+   "beta": 0.011575444736592094,
+   "erreur": 0.04394703894610047,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "modele": "+ corpulence et maladies",
+   "aliment": "charcuterie",
+   "rr": 0.9326152041139452,
+   "bas": 0.876037608033602,
+   "haut": 0.9928467807413285,
+   "beta": -0.06976259180927762,
+   "erreur": 0.0319304416391799,
+   "evenements": 3756
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "âge, sexe, énergie",
+   "aliment": "rouge",
+   "rr": 1.2582671794152278,
+   "bas": 1.04739350225706,
+   "haut": 1.5115964452536599,
+   "beta": 0.22973552000073802,
+   "erreur": 0.09358715349227231,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "âge, sexe, énergie",
+   "aliment": "charcuterie",
+   "rr": 1.0897382609142876,
+   "bas": 0.9734625741612482,
+   "haut": 1.219902550772115,
+   "beta": 0.08593753980423256,
+   "erreur": 0.05756808129303193,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "+ milieu social",
+   "aliment": "rouge",
+   "rr": 1.2282542976767141,
+   "bas": 1.0233913227733866,
+   "haut": 1.4741268429685281,
+   "beta": 0.20559389108489481,
+   "erreur": 0.09309793497661242,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "+ milieu social",
+   "aliment": "charcuterie",
+   "rr": 1.0432979020821522,
+   "bas": 0.9339579015997835,
+   "haut": 1.16543851775821,
+   "beta": 0.042386755641640794,
+   "erreur": 0.056485036043061404,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "+ tabac, alcool, activité",
+   "aliment": "rouge",
+   "rr": 1.2029931146802346,
+   "bas": 1.0053418569556247,
+   "haut": 1.4395028158386232,
+   "beta": 0.18481271351833622,
+   "erreur": 0.0915740171798682,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "+ tabac, alcool, activité",
+   "aliment": "charcuterie",
+   "rr": 1.029554770377394,
+   "bas": 0.9190661739938552,
+   "haut": 1.1533261207956669,
+   "beta": 0.029126447019973817,
+   "erreur": 0.05792020393705092,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "+ reste de l'assiette",
+   "aliment": "rouge",
+   "rr": 1.2027315714839464,
+   "bas": 0.9965913106653852,
+   "haut": 1.4515109830512463,
+   "beta": 0.18459527949621146,
+   "erreur": 0.09592336308581571,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "+ reste de l'assiette",
+   "aliment": "charcuterie",
+   "rr": 1.0130080188862447,
+   "bas": 0.9057523791357861,
+   "haut": 1.1329644502915441,
+   "beta": 0.012924141213738928,
+   "erreur": 0.05709870598042999,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "+ corpulence et maladies",
+   "aliment": "rouge",
+   "rr": 1.189572765233667,
+   "bas": 0.978679531749616,
+   "haut": 1.445910860377231,
+   "beta": 0.1735942218479921,
+   "erreur": 0.0995639052701579,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "modele": "+ corpulence et maladies",
+   "aliment": "charcuterie",
+   "rr": 0.99494307536185,
+   "bas": 0.8849134781167168,
+   "haut": 1.1186536850102426,
+   "beta": -0.005069754151746345,
+   "erreur": 0.05979369869470544,
+   "evenements": 1132
+  },
+  {
+   "cause": "cancer",
+   "modele": "âge, sexe, énergie",
+   "aliment": "rouge",
+   "rr": 0.9603643127254144,
+   "bas": 0.8116411343902226,
+   "haut": 1.1363391702041712,
+   "beta": -0.04044257408698537,
+   "erreur": 0.08584408935957263,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "âge, sexe, énergie",
+   "aliment": "charcuterie",
+   "rr": 0.967442564591351,
+   "bas": 0.8564537233411155,
+   "haut": 1.0928145797905702,
+   "beta": -0.03309922060381891,
+   "erreur": 0.062171312261044845,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "+ milieu social",
+   "aliment": "rouge",
+   "rr": 0.9452287714204938,
+   "bas": 0.801216935729567,
+   "haut": 1.1151254928323968,
+   "beta": -0.05632829462726751,
+   "erreur": 0.0843343075671345,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "+ milieu social",
+   "aliment": "charcuterie",
+   "rr": 0.9292458407600019,
+   "bas": 0.8199407026741145,
+   "haut": 1.0531222925677348,
+   "beta": -0.07338194572547105,
+   "erreur": 0.06384760684958798,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "+ tabac, alcool, activité",
+   "aliment": "rouge",
+   "rr": 0.9208241823768663,
+   "bas": 0.7780274094494529,
+   "haut": 1.0898294385926928,
+   "beta": -0.08248615956389863,
+   "erreur": 0.08597314551306533,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "+ tabac, alcool, activité",
+   "aliment": "charcuterie",
+   "rr": 0.9103262865897019,
+   "bas": 0.8029998976391663,
+   "haut": 1.031997576204643,
+   "beta": -0.09395218704535031,
+   "erreur": 0.064004339521965,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "+ reste de l'assiette",
+   "aliment": "rouge",
+   "rr": 0.9110950222000189,
+   "bas": 0.7653973680835066,
+   "haut": 1.0845270366635071,
+   "beta": -0.09310808178288099,
+   "erreur": 0.08890411368842552,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "+ reste de l'assiette",
+   "aliment": "charcuterie",
+   "rr": 0.904022446792383,
+   "bas": 0.797047335319598,
+   "haut": 1.0253551427742813,
+   "beta": -0.10090108837568533,
+   "erreur": 0.06425516413819264,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "+ corpulence et maladies",
+   "aliment": "rouge",
+   "rr": 0.91164416693671,
+   "bas": 0.7673952282077936,
+   "haut": 1.0830078902766982,
+   "beta": -0.09250553287563357,
+   "erreur": 0.08788152369489767,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "modele": "+ corpulence et maladies",
+   "aliment": "charcuterie",
+   "rr": 0.8949658653531433,
+   "bas": 0.787301430564303,
+   "haut": 1.0173535434493048,
+   "beta": -0.11096970070483318,
+   "erreur": 0.06539509746809631,
+   "evenements": 878
+  }
+ ],
+ "temoins": [
+  {
+   "cause": "toutes causes",
+   "variable": "rouge",
+   "rr": 1.0168713646471952,
+   "bas": 0.9328323770416518,
+   "haut": 1.1084814353450327,
+   "beta": 0.016730623960504506,
+   "erreur": 0.0440103971567749,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "variable": "charcuterie",
+   "rr": 0.9476717872087878,
+   "bas": 0.8901162274528381,
+   "haut": 1.0089489311316726,
+   "beta": -0.0537470526982053,
+   "erreur": 0.03196743849009433,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "variable": "fumeur",
+   "rr": 2.054962131371234,
+   "bas": 1.8101653947732284,
+   "haut": 2.3328638220370093,
+   "beta": 0.7202574202218314,
+   "erreur": 0.06471387795463858,
+   "evenements": 3756
+  },
+  {
+   "cause": "cardiovasculaire",
+   "variable": "rouge",
+   "rr": 1.2027315714839464,
+   "bas": 0.9965913106653852,
+   "haut": 1.4515109830512463,
+   "beta": 0.18459527949621146,
+   "erreur": 0.09592336308581571,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "variable": "charcuterie",
+   "rr": 1.0130080188862447,
+   "bas": 0.9057523791357861,
+   "haut": 1.1329644502915441,
+   "beta": 0.012924141213738928,
+   "erreur": 0.05709870598042999,
+   "evenements": 1132
+  },
+  {
+   "cause": "cardiovasculaire",
+   "variable": "fumeur",
+   "rr": 1.553298466092884,
+   "bas": 1.2410176330789648,
+   "haut": 1.9441594224414906,
+   "beta": 0.44038071249619404,
+   "erreur": 0.11451479469815218,
+   "evenements": 1132
+  },
+  {
+   "cause": "cancer",
+   "variable": "rouge",
+   "rr": 0.9110950222000189,
+   "bas": 0.7653973680835066,
+   "haut": 1.0845270366635071,
+   "beta": -0.09310808178288099,
+   "erreur": 0.08890411368842552,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "variable": "charcuterie",
+   "rr": 0.904022446792383,
+   "bas": 0.797047335319598,
+   "haut": 1.0253551427742813,
+   "beta": -0.10090108837568533,
+   "erreur": 0.06425516413819264,
+   "evenements": 878
+  },
+  {
+   "cause": "cancer",
+   "variable": "fumeur",
+   "rr": 2.703655659021853,
+   "bas": 2.0581593495870343,
+   "haut": 3.551597656433929,
+   "beta": 0.9946048050353532,
+   "erreur": 0.13917997004000499,
+   "evenements": 878
+  },
+  {
+   "cause": "respiratoire chronique",
+   "variable": "rouge",
+   "rr": 1.268117198648594,
+   "bas": 0.9635866452249523,
+   "haut": 1.668891155224486,
+   "beta": 0.23753327970013827,
+   "erreur": 0.14011538127010872,
+   "evenements": 205
+  },
+  {
+   "cause": "respiratoire chronique",
+   "variable": "charcuterie",
+   "rr": 0.990035942155706,
+   "bas": 0.8109901337883034,
+   "haut": 1.208610469996168,
+   "beta": -0.010014031304735677,
+   "erreur": 0.10177824445159876,
+   "evenements": 205
+  },
+  {
+   "cause": "respiratoire chronique",
+   "variable": "fumeur",
+   "rr": 13.947444470955432,
+   "bas": 7.4584957708031805,
+   "haut": 26.081828460893107,
+   "beta": 2.6352962994394566,
+   "erreur": 0.3193584412542077,
+   "evenements": 205
+  },
+  {
+   "cause": "accident",
+   "variable": "rouge",
+   "rr": 1.4209926446458438,
+   "bas": 1.0824854199948513,
+   "haut": 1.8653554670022194,
+   "beta": 0.35135567291989495,
+   "erreur": 0.13882446986888763,
+   "evenements": 103
+  },
+  {
+   "cause": "accident",
+   "variable": "charcuterie",
+   "rr": 0.9565289337176761,
+   "bas": 0.6907564470082378,
+   "haut": 1.3245589020585182,
+   "beta": -0.04444424098518685,
+   "erreur": 0.16608354127128594,
+   "evenements": 103
+  },
+  {
+   "cause": "accident",
+   "variable": "fumeur",
+   "rr": 1.95832718048982,
+   "bas": 1.1815624595159175,
+   "haut": 3.245740684260072,
+   "beta": 0.6720906294796385,
+   "erreur": 0.2577821166529076,
+   "evenements": 103
+  }
+ ],
+ "attenuation": {
+  "rouge": 0.215696270555669,
+  "charcuterie": 0.2550404291258092
+ },
+ "detectable": {
+  "rouge": {
+   "declare": 1.1312232039941041,
+   "reel": 1.7711604593913697
+  },
+  "charcuterie": {
+   "declare": 1.0936929263155777,
+   "reel": 1.4207145027577466
+  }
+ },
+ "substitutions": [
+  {
+   "cause": "toutes causes",
+   "remplacant": "volaille",
+   "rr": 0.9838795600989917,
+   "bas": 0.9257018826568766,
+   "haut": 1.0457135357683984,
+   "beta": -0.016251787694545997,
+   "erreur": 0.03109757625042246,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "remplacant": "poisson",
+   "rr": 0.9924699426108217,
+   "bas": 0.9245597551606913,
+   "haut": 1.0653682268646143,
+   "beta": -0.007558551402478533,
+   "erreur": 0.03616277741307105,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "remplacant": "légumineuses",
+   "rr": 0.8619620726692032,
+   "bas": 0.7863623308435791,
+   "haut": 0.9448298647814808,
+   "beta": -0.1485440085101003,
+   "erreur": 0.04683347119631492,
+   "evenements": 3756
+  },
+  {
+   "cause": "toutes causes",
+   "remplacant": "noix",
+   "rr": 0.8760327381626808,
+   "bas": 0.8042192110807286,
+   "haut": 0.9542589231380201,
+   "beta": -0.13235181641224636,
+   "erreur": 0.043638561201746286,
+   "evenements": 3756
+  },
+  {
+   "cause": "accident",
+   "remplacant": "volaille",
+   "rr": 0.8822718196711419,
+   "bas": 0.7337827740733016,
+   "haut": 1.0608092630259387,
+   "beta": -0.12525508488657516,
+   "erreur": 0.09402405990375148,
+   "evenements": 103
+  },
+  {
+   "cause": "accident",
+   "remplacant": "poisson",
+   "rr": 0.8455546956868221,
+   "bas": 0.6243255207583465,
+   "haut": 1.1451762255843616,
+   "beta": -0.1677624223906849,
+   "erreur": 0.15475558998032918,
+   "evenements": 103
+  },
+  {
+   "cause": "accident",
+   "remplacant": "légumineuses",
+   "rr": 0.5860448198596709,
+   "bas": 0.3254483224416672,
+   "haut": 1.0553089605982322,
+   "beta": -0.5343590079277384,
+   "erreur": 0.3000982579745522,
+   "evenements": 103
+  },
+  {
+   "cause": "accident",
+   "remplacant": "noix",
+   "rr": 0.7019530550316656,
+   "bas": 0.39886479072521813,
+   "haut": 1.2353511839748739,
+   "beta": -0.3538887503667019,
+   "erreur": 0.28838981608059666,
+   "evenements": 103
+  }
+ ],
+ "profil": [
+  {
+   "groupe": 0,
+   "fumeur": 17.521287259717155,
+   "actif": 59.15226942037148,
+   "etudes_sup": 33.3003831548585,
+   "imc": 28.616382880286558,
+   "fibres_g_e": 9.267434810862735,
+   "satures_pct": 10.529676268493402,
+   "revenu": 2.972782317308133,
+   "f_total_e": 0.6270358345440483,
+   "rouge": 0.0,
+   "effectif": 11013
+  },
+  {
+   "groupe": 1,
+   "fumeur": 20.74132149613847,
+   "actif": 57.283339428964176,
+   "etudes_sup": 29.949014516861165,
+   "imc": 28.8781964178013,
+   "fibres_g_e": 8.120929887384042,
+   "satures_pct": 11.233548616350792,
+   "revenu": 3.012607046961758,
+   "f_total_e": 0.4741535551057352,
+   "rouge": 19.24988497432946,
+   "effectif": 7777
+  },
+  {
+   "groupe": 2,
+   "fumeur": 22.161813430050046,
+   "actif": 52.9934331341723,
+   "etudes_sup": 25.82398792980753,
+   "imc": 29.269803416055606,
+   "fibres_g_e": 8.022948313157363,
+   "satures_pct": 11.479978057627973,
+   "revenu": 2.900836344081497,
+   "f_total_e": 0.45589435747714424,
+   "rouge": 52.85524407270308,
+   "effectif": 7776
+  },
+  {
+   "groupe": 3,
+   "fumeur": 22.843589568355547,
+   "actif": 52.615275865780674,
+   "etudes_sup": 24.959894633170766,
+   "imc": 29.43358174927505,
+   "fibres_g_e": 7.8522865576649865,
+   "satures_pct": 11.716457014195498,
+   "revenu": 2.8540822928827447,
+   "f_total_e": 0.4421320392441387,
+   "rouge": 124.60873570196958,
+   "effectif": 7777
+  }
+ ],
+ "satures": {
+  "cholesterol_mg_dl": 2.299618684119577,
+  "erreur": 0.575896907183285,
+  "effectif": 26362,
+  "toutes causes": {
+   "rr": 0.9806022570580478,
+   "bas": 0.9014951363254078,
+   "haut": 1.0666511085870585,
+   "beta": -0.01958834805640714,
+   "erreur": 0.04291443029998638,
+   "evenements": 3756
+  },
+  "cardiovasculaire": {
+   "rr": 0.9727476318217061,
+   "bas": 0.8471705188970886,
+   "haut": 1.1169391924150316,
+   "beta": -0.027630601639372438,
+   "erreur": 0.0705217765005891,
+   "evenements": 1132
+  }
+ },
+ "hemoglobine": {
+  "ecart_g_dl": 0.08218652014106294,
+  "bas": 0.025924614694654236,
+  "haut": 0.13844842558747164,
+  "effectif": 8608
+ },
+ "echange": [
+  {
+   "scenario": "régime actuel",
+   "satures_pct": 11.060922851374631,
+   "satures_sup_10": 0.6188281963654525,
+   "fer_mg": 13.174679072703965,
+   "fer_mg_sous_besoin": 0.1834427347946612,
+   "zinc_mg": 9.855910960609634,
+   "zinc_mg_sous_besoin": 0.24944279558463175,
+   "b12_ug": 4.325053157344017,
+   "b12_ug_sous_besoin": 0.18909493500179198,
+   "fibres_g": 15.055459244555376,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  },
+  {
+   "scenario": "volaille",
+   "satures_pct": 10.662289378475744,
+   "satures_sup_10": 0.5650874146515571,
+   "fer_mg": 12.921131045237095,
+   "fer_mg_sous_besoin": 0.19764840836805567,
+   "zinc_mg": 8.93151711047,
+   "zinc_mg_sous_besoin": 0.3212593064707742,
+   "b12_ug": 3.9042338617566417,
+   "b12_ug_sous_besoin": 0.2527254761866927,
+   "fibres_g": 15.055459244555376,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  },
+  {
+   "scenario": "poisson",
+   "satures_pct": 10.666742371497069,
+   "satures_sup_10": 0.565383359485484,
+   "fer_mg": 12.919370295046352,
+   "fer_mg_sous_besoin": 0.19796695615418533,
+   "zinc_mg": 8.899823607036641,
+   "zinc_mg_sous_besoin": 0.32392790537059185,
+   "b12_ug": 4.381397163447767,
+   "b12_ug_sous_besoin": 0.1836625322678803,
+   "fibres_g": 15.055459244555376,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  },
+  {
+   "scenario": "légumineuses",
+   "satures_pct": 10.626794363615966,
+   "satures_sup_10": 0.560189899803865,
+   "fer_mg": 13.324342838917048,
+   "fer_mg_sous_besoin": 0.17589408001504664,
+   "zinc_mg": 8.979057365620038,
+   "zinc_mg_sous_besoin": 0.3143447704541485,
+   "b12_ug": 3.844368355271408,
+   "b12_ug_sous_besoin": 0.2683271694939856,
+   "fibres_g": 16.446451895241683,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  },
+  {
+   "scenario": "rien à la place",
+   "satures_pct": 10.74751414295206,
+   "satures_sup_10": 0.5730764703598543,
+   "fer_mg": 12.73801302539991,
+   "fer_mg_sous_besoin": 0.20947711108937944,
+   "zinc_mg": 8.755442091395786,
+   "zinc_mg_sous_besoin": 0.3433816539010296,
+   "b12_ug": 3.844368355271408,
+   "b12_ug_sous_besoin": 0.2683271694939856,
+   "fibres_g": 15.055459244555376,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  }
+ ],
+ "reperes": [
+  {
+   "serie": "animal fat",
+   "corpus": "en",
+   "sommet": 1956,
+   "mi_hauteur": 1917.0
+  },
+  {
+   "serie": "eat red meat",
+   "corpus": "en",
+   "sommet": 2013,
+   "mi_hauteur": 1994.0
+  },
+  {
+   "serie": "less red meat",
+   "corpus": "en",
+   "sommet": 1990,
+   "mi_hauteur": 1983.0
+  },
+  {
+   "serie": "processed meat",
+   "corpus": "en",
+   "sommet": 2022,
+   "mi_hauteur": 1971.0
+  },
+  {
+   "serie": "red meat",
+   "corpus": "en",
+   "sommet": 2016,
+   "mi_hauteur": 1956.0
+  },
+  {
+   "serie": "saturated fat",
+   "corpus": "en",
+   "sommet": 2010,
+   "mi_hauteur": 1989.0
+  },
+  {
+   "serie": "graisses saturées",
+   "corpus": "fr",
+   "sommet": 2022,
+   "mi_hauteur": 2011.0
+  },
+  {
+   "serie": "viande rouge",
+   "corpus": "fr",
+   "sommet": 2019,
+   "mi_hauteur": 2009.0
+  },
+  {
+   "serie": "bœuf consommé, États-Unis",
+   "corpus": "FAO",
+   "sommet": 1976,
+   "mi_hauteur": NaN
+  },
+  {
+   "serie": "bœuf consommé, France",
+   "corpus": "FAO",
+   "sommet": 1979,
+   "mi_hauteur": NaN
+  }
+ ],
+ "correlations": [
+  {
+   "expression": "eat red meat",
+   "temoin": false,
+   "niveau": -0.9081617438437258,
+   "variations": -0.3310278175045395,
+   "annees": 62
+  },
+  {
+   "expression": "parking",
+   "temoin": true,
+   "niveau": -0.878390369510253,
+   "variations": -0.07191352693437365,
+   "annees": 62
+  },
+  {
+   "expression": "camera",
+   "temoin": true,
+   "niveau": -0.8594398024170182,
+   "variations": -0.08253248207276538,
+   "annees": 62
+  },
+  {
+   "expression": "jogging",
+   "temoin": true,
+   "niveau": -0.8234774840093014,
+   "variations": -0.027793999175504056,
+   "annees": 62
+  },
+  {
+   "expression": "red meat",
+   "temoin": false,
+   "niveau": -0.8051295886206922,
+   "variations": 0.10615178353517765,
+   "annees": 62
+  },
+  {
+   "expression": "saturated fat",
+   "temoin": false,
+   "niveau": -0.8038600682555781,
+   "variations": -0.08888463231845822,
+   "annees": 62
+  },
+  {
+   "expression": "elevator",
+   "temoin": true,
+   "niveau": -0.7702941468678745,
+   "variations": 0.08621499493674273,
+   "annees": 62
+  },
+  {
+   "expression": "less red meat",
+   "temoin": false,
+   "niveau": -0.6174856626331399,
+   "variations": -0.11392249173514621,
+   "annees": 62
+  },
+  {
+   "expression": "processed meat",
+   "temoin": false,
+   "niveau": -0.48579402660140397,
+   "variations": 0.1626672796397629,
+   "annees": 62
+  },
+  {
+   "expression": "airport",
+   "temoin": true,
+   "niveau": -0.440407292599044,
+   "variations": -0.03461584462133131,
+   "annees": 62
+  },
+  {
+   "expression": "animal fat",
+   "temoin": false,
+   "niveau": -0.4296581131466329,
+   "variations": -0.2284114347044687,
+   "annees": 62
+  },
+  {
+   "expression": "battery",
+   "temoin": true,
+   "niveau": -0.2912858925794173,
+   "variations": 0.03652213035957019,
+   "annees": 62
+  },
+  {
+   "expression": "computer",
+   "temoin": true,
+   "niveau": 0.1776296506210417,
+   "variations": 0.25616172420334815,
+   "annees": 62
+  },
+  {
+   "expression": "plastic",
+   "temoin": true,
+   "niveau": 0.27807559602709575,
+   "variations": -0.15901393831928967,
+   "annees": 62
+  },
+  {
+   "expression": "satellite",
+   "temoin": true,
+   "niveau": 0.46784170902676686,
+   "variations": 0.04036479862730319,
+   "annees": 62
+  },
+  {
+   "expression": "insurance",
+   "temoin": true,
+   "niveau": 0.779491650555137,
+   "variations": -0.06441048924661713,
+   "annees": 62
+  }
+ ],
+ "cadrage": [
+  {
+   "annee": 1972,
+   "viande_rouge_100k": 0.0,
+   "satures_100k": 0.8773892405757429,
+   "poisson_consommation_100k": 0.43869462028787143,
+   "viande_rouge_risque": NaN,
+   "poisson_consommation_risque": NaN
+  },
+  {
+   "annee": 1982,
+   "viande_rouge_100k": 2.704301529620553,
+   "satures_100k": 13.859545339305333,
+   "poisson_consommation_100k": 2.3662638384179835,
+   "viande_rouge_risque": 0.2692307692307692,
+   "poisson_consommation_risque": 0.2916666666666667
+  },
+  {
+   "annee": 1992,
+   "viande_rouge_100k": 3.109088343549479,
+   "satures_100k": 26.54683124107632,
+   "poisson_consommation_100k": 4.30489155260697,
+   "viande_rouge_risque": 0.6153846153846154,
+   "poisson_consommation_risque": 0.40789473684210525
+  },
+  {
+   "annee": 2002,
+   "viande_rouge_100k": 12.732410705127979,
+   "satures_100k": 31.123670612535058,
+   "poisson_consommation_100k": 10.433503216702093,
+   "viande_rouge_risque": 0.7181208053691275,
+   "poisson_consommation_risque": 0.5483870967741935
+  },
+  {
+   "annee": 2012,
+   "viande_rouge_100k": 15.589236457538588,
+   "satures_100k": 32.09548682434415,
+   "poisson_consommation_100k": 17.42326427607254,
+   "viande_rouge_risque": 0.7182254196642686,
+   "poisson_consommation_risque": 0.5151209677419355
+  },
+  {
+   "annee": 2022,
+   "viande_rouge_100k": 25.956741380595908,
+   "satures_100k": 28.143162360818888,
+   "poisson_consommation_100k": 13.623084569081653,
+   "viande_rouge_risque": 0.6106654082114205,
+   "poisson_consommation_risque": 0.6045918367346939
+  }
+ ]
+}

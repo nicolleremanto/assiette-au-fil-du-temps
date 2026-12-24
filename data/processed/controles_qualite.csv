@@ -1,0 +1,20 @@
+contrôle,constat,statut,commentaire
+unicité du régime,"327330 lignes, 0 doublon(s)",ok,
+unicité des aliments,"5635 lignes, 0 doublon(s)",ok,
+postes alimentaires tous rangés,"0 oublié(s), 0 en double",ok,
+calories par aliment = par nutriment (lieux étudiés),"écart médian 1.8 %, maximal 7.4 %",alerte,"le plus grand écart : Monde, 1962"
+"même contrôle, tous les pays",26 pays sur 243 avec plus de 10 % d'écart,alerte,"des céréales locales (mil, sorgho) manquent à la source : pays écartés de l'analyse"
+rupture de méthode FAO en 2010,France +0.1 % ; États-Unis -3.1 % ; Monde +1.2 %,ok,saut de la viande rouge l'année du changement de méthode
+teneurs physiquement possibles,0 valeur(s) impossible(s) sur 7793 aliments,ok,
+teneurs renseignées,97.2 % ; la moins connue : vitamine E (75 %),ok,
+classement d'aliments repères,9 justes sur 9,ok,
+population représentée,220 millions d'adultes,ok,environ 200 à 230 millions d'adultes aux États-Unis sur la période
+variables d'intérêt complètes,0 valeur(s) manquante(s),ok,
+mortalité plausible,14.6 décès pour 1 000 personnes-années,ok,
+les défunts étaient plus âgés,22 ans d'écart à l'entrée,ok,
+au moins deux grappes par strate,0 strate(s) à grappe unique sur 105,ok,
+cause renseignée pour chaque décès,0 décès sans cause,ok,comptés dans la mortalité toutes causes seulement
+témoin positif : le tabac tue,risque multiplié par 2.05 [1.81 ; 2.33],ok,
+extraits d'études retrouvés mot pour mot,29 sur 29,ok,
+séries de livres sans trou,0 série(s) incomplète(s),ok,
+comptes PubMed cohérents,"0 année(s) où la partie dépasse le tout, 0 manquante(s)",ok,
