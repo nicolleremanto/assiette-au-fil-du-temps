@@ -1,0 +1,11 @@
+# Sources brutes et tables intermédiaires : reconstruites par « make pipeline ».
+data/raw/
+data/interim/
+
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store

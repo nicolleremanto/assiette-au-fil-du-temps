@@ -1,0 +1,12 @@
+# Python >= 3.11
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+pyarrow>=15.0          # tables en parquet
+requests>=2.31
+matplotlib>=3.8
+pyreadstat>=1.2        # tables SAS de l'USDA
+py7zr>=0.21            # archives auto-extractibles de l'USDA, ouvertes sans être exécutées
+jupyter>=1.0
+pytest>=8.0
+statsmodels>=0.14      # tests seulement : contre-vérification du modèle de Cox
