@@ -115,6 +115,8 @@ Sur le même aliment, la densité baisse 21 fois sur 26. Enrichir la farine blan
 
 ![Perte médiane par nutriment](reports/figures/05_pertes.png)
 
+La vitamine C perd 72 % toutes transformations confondues, 52 % pour les seules conserves.
+
 **Limites.** Pour 100 g, l'écart de l'ultra-transformé n'est plus que de −13 % : ces aliments sont surtout trop caloriques. Le degré de transformation est
 déduit du libellé, faute de liste d'ingrédients : 2 erreurs sur 75 aliments relus à la main, soit 3 % [0 ; 9]. Aliments américains.
 
@@ -188,7 +190,7 @@ Une expression fait mieux que « parking » : « eat red meat » (−0,91), auss
 (probabilité corrigée : 0,19). Un indice, pas une preuve.
 
 Le bœuf culmine en 1976 aux États-Unis, l'expression « saturated fat » en 2010. Côté recherche, le vocabulaire du risque domine les articles sur la viande rouge, mais le poisson a fini
-par le rejoindre. Le cancer y a toujours pesé plus que le cœur, avec un maximum vers 2000 :
+par le rejoindre. Depuis le début des années 1980, le cancer y pèse plus que le cœur, avec un maximum vers 2000 :
 
 ![Articles de PubMed sur la viande rouge et les graisses saturées](reports/figures/15_cadrage.png)
 
@@ -223,7 +225,7 @@ Pour tout reconstruire depuis les sources (environ 350 Mo) :
 make pipeline
 ```
 
-Le téléchargement dépend du débit des serveurs publics et reprend où il s'est arrêté ; le calcul prend une à deux minutes. Autres cibles : `make rapide` (depuis les tables versionnées), `make tests`, `make qualite`, `make figures`,
+Le téléchargement dépend du débit des serveurs publics et reprend où il s'est arrêté ; le calcul prend environ cinq minutes, surtout pour les simulations de puissance. Autres cibles : `make rapide` (depuis les tables versionnées), `make tests`, `make qualite`, `make figures`,
 `make rapport`. À chaque poussée, GitHub Actions lance les tests et exécute le notebook sur un clone neuf.
 
 ## Organisation du dépôt

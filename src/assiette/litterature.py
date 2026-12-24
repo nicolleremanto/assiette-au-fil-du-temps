@@ -82,7 +82,7 @@ CHRONOLOGIE = pd.DataFrame([
     (2010, "Méta-analyse : pas de lien saturées-cœur", -1, "https://pubmed.ncbi.nlm.nih.gov/20071648/"),
     (2015, "Le CIRC classe charcuterie et viande rouge", +1, "https://www.iarc.who.int/wp-content/uploads/2018/07/pr240_E.pdf"),
     (2019, "NutriRECS : « continuez comme avant »", -1, "https://pubmed.ncbi.nlm.nih.gov/31569235/"),
-    (2026, "Recommandations américaines : viande rouge réhabilitée", -1, "https://nutritionsource.hsph.harvard.edu/2026/01/09/"
+    (2026, "Recommandations américaines : protéines mises en avant", -1, "https://nutritionsource.hsph.harvard.edu/2026/01/09/"
      "dietary-guidelines-for-americans-2025-2030-progress-on-added-sugar-protein-hype-saturated-fat-contradictions/"),
 ], columns=["annee", "evenement", "portee", "source"])
 

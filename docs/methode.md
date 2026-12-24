@@ -43,10 +43,12 @@ NOVA repose sur la liste des ingrédients, que l'USDA ne donne pas dans SR Legac
 | jus de fruits sans sucre | peu transformé | transformé | on retire la pulpe et les fibres |
 | pain industriel, biscuits | ultra-transformé | ultra-transformé | catégorie entière, faute d'ingrédients |
 
-La variante « NOVA » de l'analyse de sensibilité reclasse farine, riz et jus parmi les bruts : l'écart passe de −31 % à −34 %.
+La variante « NOVA » de l'analyse de sensibilité reclasse farine, riz et jus parmi les bruts : l'écart passe de −31 % à −35 %.
 
 **Relecture.** 75 aliments (25 par niveau, tirés au hasard) ont été classés à la main, sans afficher la réponse du programme, puis comparés : 2 erreurs, soit 3 % [0 ; 9] (`relecture_transformation.csv`).
-Elles n'ont pas été corrigées, pour que le taux reste honnête. Limite : règles et relecture ont le même auteur, ce n'est pas un second avis.
+Elles n'ont pas été corrigées, pour que le taux reste honnête. Limites : règles et relecture ont le même auteur, ce n'est pas un second avis ; et le taux vaut pour cet échantillon à parts
+égales, pas pour la table entière, dont 56 % des aliments sont peu transformés. Une erreur repérée plus tard (« Dessert topping, semi solid,
+frozen », classé peu transformé) montre la sensibilité du calcul : la corriger à elle seule ferait passer les écarts de −31 % à −32 % et −34 %. Lire « environ un tiers », pas « 31 ».
 
 Neuf aliments repères doivent être bien classés (`quality.aliments_repere`). Les premiers essais se trompaient : voir le
 [journal](journal.md).
@@ -78,15 +80,14 @@ Sept cycles de NHANES (2005-2018), adultes de 20 ans et plus, hors grossesse, av
 au 31 décembre 2019. Chaque étape de tri est dans `population.json`.
 
 La viande vient de FPED, qui décompose les plats (lasagnes, hamburgers) en ingrédients. **Viande rouge** : bœuf, porc, agneau, gibier, *non transformés*. **Charcuterie** : toute
-viande salée, fumée ou reconstituée, volaille comprise. 
+viande salée, fumée ou reconstituée, volaille comprise. Les quantités sont pour 2 000 kcal ; les grammes bruts figurent en variante. Légumineuses et noix sont comptées en
+équivalents de 28 g de viande, l'unité de l'USDA : l'échange simulé se fait portion pour portion.
+
 **Âge plafonné.** L'enquête code « 80 » toute personne de 80 ans et plus (85 en 2005-2006) : 2 197 personnes, 1 205 décès sur 3 756. À cet âge, le modèle compare donc des gens dont l'écart d'âge réel est inconnu. La variante
 « sans les 80 ans et plus » donne 1,04 [0,94 ; 1,15] toutes causes, 1,21 [0,97 ; 1,53] pour le cœur, 1,48 [1,13 ; 1,94] pour les accidents.
 
 **Réponses manquantes.** Diplôme inconnu : niveau moyen (3 sur 5) ; revenu et corpulence : médiane ; tabac inconnu : non-fumeur. Simple, et légèrement
 défavorable à l'ajustement.
-
-Les quantités sont pour 2 000 kcal ; les grammes bruts figurent en variante. Légumineuses et noix sont comptées en
-équivalents de 28 g de viande, l'unité de l'USDA : l'échange simulé se fait portion pour portion.
 
 ### Le modèle
 
