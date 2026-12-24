@@ -24,3 +24,12 @@
 * « Trois quarts des valeurs n'ont pas été remesurées » : c'est une déduction, pas un fait. Reformulé en « identiques à 2 % près ».
 * Le lien favorable aux légumineuses, d'abord présenté seul, a été soumis au même témoin négatif : il « protège » aussi des accidents.
 * Deux identifiants PubMed erronés, repérés par la vérification des extraits.
+
+**Corrections après relecture indépendante**
+
+* « Détecté dans 15 % des cas » reposait sur 40 simulations, sans poids ni grappes : du bruit. Refait 500 fois avec le modèle complet.
+* « −72 % de vitamine C en conserve » mélangeait friture, jus et raffinage. Les dix vraies conserves donnent −52 %. La phrase qui en tirait « ce qu'on fait compte plus que l'année » est retirée.
+* « La recherche a glissé du cœur vers le cancer » n'avait pas été mesuré. Mesuré : faux.
+* Classement : bâtonnets de poisson, purée en flocons, poudre de cacao et confiseries maison mal rangés, 88 aliments déplacés. Les conclusions tiennent (−31 % et −31 %).
+* Le contrôle des citations ne contrôlait rien sur un clone neuf. Il compare maintenant une empreinte.
+* « eat red meat », le mot le plus corrélé de tous, n'était pas signalé.

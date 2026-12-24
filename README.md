@@ -30,10 +30,10 @@ charcuterie.
 | Question | Ce que l'analyse montre | Ce qu'elle ne montre pas |
 | --- | --- | --- |
 | Le régime a-t-il changé ? | Les huiles végétales passent de 6 à 12 % des calories en France depuis 1961. La viande rouge a reculé d'un quart depuis 1980, la volaille a pris le relais | Ce que les gens avalent vraiment : on mesure la nourriture disponible |
-| Le transformé est-il plus pauvre ? | Oui : −31 % de micronutriments par calorie à famille égale, −72 % de vitamine C sur un même aliment | Que l'ultra-transformé est pire que le transformé : sur ce critère, ils se valent |
+| Le transformé est-il plus pauvre ? | Oui : −31 % de micronutriments par calorie à famille égale, −52 % de vitamine C en médiane pour une mise en conserve | Que l'ultra-transformé est pire que le transformé : sur ce critère, ils se valent |
 | Les légumes se sont-ils vidés ? | Pas d'effondrement entre 1997 et 2018 | L'évolution depuis 1950 : la base ne remonte pas assez loin |
-| Moins de viande rouge, meilleure santé ? | Aucun lien visible avec la mortalité totale : 1,02 [0,93 ; 1,11] pour 100 g par jour | Que la viande est sans danger : un effet de +10 % n'aurait été vu que dans 15 % des cas |
-| Et pour le cœur ? | 1,20 [1,00 ; 1,45] | Que c'est la viande : le même modèle la relie aussi aux morts par accident (1,42) |
+| Moins de viande rouge, meilleure santé ? | Aucun lien visible avec la mortalité totale : 1,02 [0,93 ; 1,11] pour 100 g par jour | Que la viande est sans danger : un effet de +10 % n'aurait été vu que dans 6 % des cas |
+| Et pour le cœur ? | 1,20 [1,00 ; 1,45] | Que c'est la viande : le même modèle la relie aussi aux morts par accident (1,42), ce qui empêche de conclure |
 | Pourquoi la diabolisation ? | Une peur, une hypothèse devenue consigne, des intérêts industriels. Le bœuf reculait avant que les livres n'en parlent autant | Ce qui a causé le recul : prix, goûts et santé ne sont pas séparés |
 
 ## Les questions et leur difficulté
@@ -74,7 +74,8 @@ Le détail est dans [`docs/methode.md`](docs/methode.md).
 **Le piège des valeurs recopiées.** Entre les éditions 1997 et 2018, les trois quarts des teneurs sont identiques. Comparer les tables entières « prouverait » que rien n'a changé.
 L'analyse porte sur les autres.
 
-**Contrôles.** Dix-neuf contrôles, aucun échec, deux alertes (des céréales locales manquent à la source dans 26 pays, non étudiés ici). Ils sont dans
+**Contrôles.** Vingt contrôles, aucun échec, deux alertes. L'une concerne nos résultats : pour le **monde** en 1961-1963, la somme par aliment est 7,4 % sous le total officiel, ce qui grossit un peu les parts de départ.
+L'autre concerne 26 pays non étudiés ici, dont les céréales locales manquent à la source. Ils sont dans
 [`controles_qualite.csv`](data/processed/controles_qualite.csv), et chacun est testé sur une anomalie fabriquée.
 
 ## Les résultats en neuf points
@@ -88,7 +89,7 @@ L'analyse porte sur les autres.
 **Ce qu'on en conclut.** Les huiles végétales ont presque doublé leur part partout. La viande rouge a perdu un quart de la sienne en France et aux États-Unis. Surprise : en France, la
 part des graisses animales (beurre, crème, saindoux) a *augmenté*, de 6,4 à 9,4 %.
 
-**Limites.** Nourriture disponible, gaspillage compris.
+**Limites.** Nourriture disponible, gaspillage compris. Pour le monde, il manque 7 % des calories en 1961-1963 : la part de départ des huiles est donc plutôt surestimée, et leur hausse sous-estimée.
 
 ### 2. Moins de viande rouge, pas moins de viande
 
@@ -105,8 +106,8 @@ viande rouge continue d'augmenter.
 
 **Comment lire.** Pour 100 kcal, quelle part des besoins quotidiens l'aliment couvre-t-il, en moyenne sur 16 vitamines et minéraux ?
 
-**Ce qu'on en conclut.** À famille égale, −31 % [−36 ; −25] pour le transformé et −30 % [−37 ; −22] pour l'ultra-transformé. Sur les minéraux que l'industrie n'ajoute presque jamais,
-l'ultra-transformé descend à −41 %. Le résultat garde son signe dans neuf façons de mesurer.
+**Ce qu'on en conclut.** À famille égale, −31 % [−37 ; −25] pour le transformé et −31 % [−38 ; −24] pour l'ultra-transformé. Sur les minéraux que l'industrie n'ajoute presque jamais,
+l'ultra-transformé descend à −42 %. Le résultat garde son signe dans neuf façons de mesurer.
 
 ![Vingt-six aliments avant et après transformation](reports/figures/04_paires.png)
 
@@ -114,8 +115,8 @@ Sur le même aliment, la densité baisse 21 fois sur 26. Enrichir la farine blan
 
 ![Perte médiane par nutriment](reports/figures/05_pertes.png)
 
-**Limites.** Pour 100 g, l'écart de l'ultra-transformé n'est plus que de −12 % : ces aliments sont surtout trop caloriques. Le degré de transformation est
-déduit du libellé, faute de liste d'ingrédients. Aliments américains.
+**Limites.** Pour 100 g, l'écart de l'ultra-transformé n'est plus que de −13 % : ces aliments sont surtout trop caloriques. Le degré de transformation est
+déduit du libellé, faute de liste d'ingrédients : 2 erreurs sur 75 aliments relus à la main, soit 3 % [0 ; 9]. Aliments américains.
 
 ### 4. Les légumes d'aujourd'hui ne sont pas vides
 
@@ -123,7 +124,7 @@ déduit du libellé, faute de liste d'ingrédients. Aliments américains.
 
 **Comment lire.** À gauche de zéro, la teneur a baissé. En gris, on ne peut pas exclure que rien n'ait changé.
 
-**Ce qu'on en conclut.** Deux baisses nettes (vitamine B1, potassium), deux hausses (zinc, protéines), le reste compatible avec la stabilité. Sur 50 à 80 ans, d'autres travaux trouvent des
+**Ce qu'on en conclut.** Rapportées à la matière sèche, deux baisses nettes (vitamine B1, potassium), deux hausses (zinc, protéines), le reste compatible avec la stabilité. Sur 50 à 80 ans, d'autres travaux trouvent des
 baisses de [6 à 38 %](https://pubmed.ncbi.nlm.nih.gov/15637215/), ou de [moitié pour le fer](https://pubmed.ncbi.nlm.nih.gov/34651542/) au Royaume-Uni. Sérieux, mais loin du « il faut vingt pommes pour en faire une ».
 
 **Limites.** Vingt ans seulement, et les méthodes de dosage ont changé.
@@ -134,8 +135,7 @@ baisses de [6 à 38 %](https://pubmed.ncbi.nlm.nih.gov/15637215/), ou de [moiti�
 
 **Comment lire.** À 1, aucun lien. À 1,20, 20 % de décès en plus. De haut en bas, on tient compte de davantage de différences entre les personnes.
 
-**Ce qu'on en conclut.** Rien sur la mortalité totale. Pour le cœur, 1,20, à la limite du seuil. Le graphique suivant interdit de s'arrêter là : la viande rouge vient
-avec un mode de vie.
+**Ce qu'on en conclut.** Rien sur la mortalité totale. Pour le cœur, 1,20, à la limite du seuil. Mais la viande rouge vient avec un mode de vie :
 
 ![Mode de vie selon la viande rouge consommée](reports/figures/07_profil.png)
 
@@ -144,11 +144,11 @@ avec un mode de vie.
 ![Le même modèle pour chaque cause de décès, dont les accidents](reports/figures/09_temoins.png)
 
 **Ce qu'on en conclut.** Le tabac double la mortalité : le modèle fonctionne. Mais la viande rouge « prédit » aussi les **morts par accident** (1,42 [1,08 ; 1,87]). Aucun mécanisme ne
-l'explique. Soit c'est le hasard (103 décès), soit le modèle capte un mode de vie qu'on n'a pas su mesurer. Dans les deux cas, le 1,20 du cœur n'est pas interprétable comme un effet.
+l'explique. Soit c'est le hasard (103 décès), soit le modèle capte un mode de vie qu'on n'a pas su mesurer. Dans les deux cas, le 1,20 du cœur ne peut pas être interprété comme un effet.
 
 ![Effet retrouvé par le modèle quand on introduit un effet connu](reports/figures/10_injection.png)
 
-Et l'absence de lien ne rassure pas davantage : avec deux jours de menus, un effet réel de +10 % ne serait détecté que dans 15 % des cas.
+Et l'absence de lien ne rassure pas davantage : avec deux jours de menus, un effet réel de +10 % ne serait détecté que dans 6 % des cas, à peine plus que le hasard. Pour l'être quatre fois sur cinq, il devrait atteindre +77 %.
 
 ### 7. Ce que disent les études mieux armées
 
@@ -167,7 +167,8 @@ cardiovasculaires de [17 % dans les essais](https://pubmed.ncbi.nlm.nih.gov/3282
 **Comment lire.** Vert : moins de femmes concernées par le problème. Orange : davantage.
 
 **Ce qu'on en conclut.** Diviser par deux la viande rouge réduit un peu l'excès de graisses saturées et augmente un peu le nombre de femmes sous le besoin en zinc et en vitamine B12. Le poisson évite la perte de B12,
-les légumineuses celle de fer. Le bilan dépend du remplaçant plus que de la viande retirée.
+les légumineuses celle de fer. L'ampleur dépend des aliments choisis : ici du bœuf haché à 20 % de gras et du saumon sauvage. Avec du bœuf à 5 % et du cabillaud, le gain sur les
+saturées tombe de 5,4 à 2,7 points et la B12 baisse aussi avec le poisson. Le bilan dépend du remplaçant plus que de la viande retirée.
 
 **Limites.** Le fer végétal s'absorbe moins bien, ce que le calcul ignore.
 
@@ -175,19 +176,23 @@ les légumineuses celle de fer. Le bilan dépend du remplaçant plus que de la v
 
 ![Repères du débat, fréquence dans les livres et bœuf disponible](reports/figures/13_discours.png)
 
-**Ce qu'on en conclut.** Une peur (l'infarctus d'Eisenhower, 1955), une hypothèse contestée devenue consigne ([American Heart Association](https://pmc.ncbi.nlm.nih.gov/articles/PMC9794145/), 1961), une revue [financée en secret par l'industrie du sucre](https://pubmed.ncbi.nlm.nih.gov/27617709/) (1967), une politique
-publique ([Sénat américain](https://pubmed.ncbi.nlm.nih.gov/24228658/), 1977), puis, après 1990, le glissement de la graisse vers la viande et du cœur vers le cancer.
+**Ce qu'on en conclut.** Une peur (l'infarctus d'Eisenhower, 1955), l'hypothèse d'Ancel Keys, contestée puis devenue consigne ([American Heart Association](https://pmc.ncbi.nlm.nih.gov/articles/PMC9794145/), 1961), une revue [financée en secret par l'industrie du sucre](https://pubmed.ncbi.nlm.nih.gov/27617709/) (1967), une politique
+publique ([Sénat américain](https://pubmed.ncbi.nlm.nih.gov/24228658/), 1977), adoucie dans sa seconde édition. Ce recul doit aux éleveurs, mais d'abord, selon l'historien Gerald Oppenheimer, à l'absence de consensus scientifique. La viande elle-même devient la cible avec le cancer :
+[classement du CIRC](https://www.iarc.who.int/wp-content/uploads/2018/07/pr240_E.pdf), 2015.
 
-Le discours a-t-il fait baisser le bœuf ? La corrélation est forte. Celle du mot « parking » l'est davantage :
+Le discours a-t-il fait baisser le bœuf ? La corrélation avec « saturated fat » est forte (−0,80). Celle du mot « parking » l'est davantage (−0,88) :
 
 ![Corrélation entre la fréquence de mots et la consommation de bœuf](reports/figures/14_correlations.png)
 
+Une expression fait mieux que « parking » : « eat red meat » (−0,91), aussi la seule du thème dont les variations annuelles suivent celles du bœuf (−0,33). Sur seize mots testés, le hasard en produit facilement une
+(probabilité corrigée : 0,19). Un indice, pas une preuve.
+
 Le bœuf culmine en 1976 aux États-Unis, l'expression « saturated fat » en 2010. Côté recherche, le vocabulaire du risque domine les articles sur la viande rouge, mais le poisson a fini
-par le rejoindre :
+par le rejoindre. Le cancer y a toujours pesé plus que le cœur, avec un maximum vers 2000 :
 
 ![Articles de PubMed sur la viande rouge et les graisses saturées](reports/figures/15_cadrage.png)
 
-**Limites.** Huit dates choisies par nous. Un récit sourcé, pas une démonstration.
+**Limites.** Neuf dates choisies par nous. Un récit sourcé, pas une démonstration.
 
 ## Glossaire
 
@@ -233,7 +238,7 @@ src/assiette/
 ├── analyse.py       les quatre questions
 ├── litterature.py   études citées, extraits et vérification
 ├── robustesse.py    variantes et injection d'effets connus
-├── quality.py       dix-neuf contrôles de qualité
+├── quality.py       vingt contrôles de qualité
 ├── viz.py           quinze figures
 └── pipeline.py      orchestration (python -m assiette.pipeline)
 
@@ -249,8 +254,8 @@ tests/                    tests sur données fabriquées
 Par ordre de gravité :
 
 1. **La question de santé reste ouverte.** Notre modèle échoue à son témoin négatif et ne verrait pas un effet modéré. Il exclut seulement un effet massif.
-2. **Un ou deux jours de menus par personne**, déclarés de mémoire.
+2. **Un ou deux jours de menus par personne**, déclarés de mémoire. L'âge est plafonné à 80 ans dans l'enquête, or un tiers des décès surviennent au-delà ; sans ces personnes, les conclusions tiennent (1,04 [0,94 ; 1,15]).
 3. **Des Américains et des aliments américains** pour tout ce qui concerne la santé et les micronutriments. La France n'est étudiée que pour le régime.
-4. **Disponible n'est pas mangé** dans les données de la FAO.
+4. **Disponible n'est pas mangé** dans les données de la FAO, et le total mondial de 1961-1963 est incomplet de 7 %.
 5. **La transformation est lue dans le nom de l'aliment**, pas dans ses ingrédients.
 6. **Les études publiées sont une sélection**, et la chronologie un récit.

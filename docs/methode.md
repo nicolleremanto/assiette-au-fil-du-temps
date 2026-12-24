@@ -16,7 +16,7 @@ servent presque uniquement à en produire. Ranger les graisses animales à part 
 **Fenêtres.** Avant et après sont des moyennes de trois ans (1961-1963, 2022-2024), pour qu'une mauvaise récolte ne fasse pas la conclusion.
 
 **Contrôles.** La somme des calories par aliment doit retrouver le total par macronutriment, publié séparément. L'écart
-médian est de 1,8 % pour les lieux étudiés. Il atteint 7,4 % pour le monde en 1962, et dépasse 10 % dans 26 pays où des céréales locales
+médian est de 1,8 % pour les lieux étudiés. Il atteint 7,4 % pour le **monde** en 1961-1963, un lieu étudié : les calories manquantes grossissent les parts de départ. Il dépasse 10 % dans 26 pays où des céréales locales
 manquent. La FAO a changé de méthode en 2010 : le saut de la viande rouge cette année-là (+0,1 % en France, −3,1 % aux États-Unis) est
 du même ordre que les variations ordinaires.
 
@@ -43,7 +43,10 @@ NOVA repose sur la liste des ingrédients, que l'USDA ne donne pas dans SR Legac
 | jus de fruits sans sucre | peu transformé | transformé | on retire la pulpe et les fibres |
 | pain industriel, biscuits | ultra-transformé | ultra-transformé | catégorie entière, faute d'ingrédients |
 
-La variante « NOVA » de l'analyse de sensibilité reclasse farine, riz et jus parmi les bruts : l'écart passe de −31 % à −35 %.
+La variante « NOVA » de l'analyse de sensibilité reclasse farine, riz et jus parmi les bruts : l'écart passe de −31 % à −34 %.
+
+**Relecture.** 75 aliments (25 par niveau, tirés au hasard) ont été classés à la main, sans afficher la réponse du programme, puis comparés : 2 erreurs, soit 3 % [0 ; 9] (`relecture_transformation.csv`).
+Elles n'ont pas été corrigées, pour que le taux reste honnête. Limite : règles et relecture ont le même auteur, ce n'est pas un second avis.
 
 Neuf aliments repères doivent être bien classés (`quality.aliments_repere`). Les premiers essais se trompaient : voir le
 [journal](journal.md).
@@ -61,7 +64,7 @@ pour couvrir conserve, raffinage, friture et salaison. Ce n'est pas un échantil
 
 Éditions 1997 (SR11) et 2018 (SR Legacy) de la même base, jointes sur le numéro d'aliment. Trois précautions :
 
-1. **Valeurs recopiées.** Environ 75 % sont identiques à 2 % près. Les garder diluerait tout changement ; l'analyse porte sur les autres. Le revers
+1. **Valeurs recopiées.** 78 % sont identiques à 2 % près. Les garder diluerait tout changement ; l'analyse porte sur les autres. Le revers
    est un biais de sélection : une valeur remesurée peut l'avoir été parce qu'elle semblait fausse.
 2. **Matière sèche.** Un légume plus aqueux est dilué, pas appauvri.
 3. **Méthodes de dosage.** Celles des folates, du fer et du cuivre ont changé. Une partie des écarts vient du laboratoire, sans qu'on sache laquelle.
@@ -75,7 +78,14 @@ Sept cycles de NHANES (2005-2018), adultes de 20 ans et plus, hors grossesse, av
 au 31 décembre 2019. Chaque étape de tri est dans `population.json`.
 
 La viande vient de FPED, qui décompose les plats (lasagnes, hamburgers) en ingrédients. **Viande rouge** : bœuf, porc, agneau, gibier, *non transformés*. **Charcuterie** : toute
-viande salée, fumée ou reconstituée, volaille comprise. Les quantités sont pour 2 000 kcal ; les grammes bruts figurent en variante. Légumineuses et noix sont comptées en
+viande salée, fumée ou reconstituée, volaille comprise. 
+**Âge plafonné.** L'enquête code « 80 » toute personne de 80 ans et plus (85 en 2005-2006) : 2 197 personnes, 1 205 décès sur 3 756. À cet âge, le modèle compare donc des gens dont l'écart d'âge réel est inconnu. La variante
+« sans les 80 ans et plus » donne 1,04 [0,94 ; 1,15] toutes causes, 1,21 [0,97 ; 1,53] pour le cœur, 1,48 [1,13 ; 1,94] pour les accidents.
+
+**Réponses manquantes.** Diplôme inconnu : niveau moyen (3 sur 5) ; revenu et corpulence : médiane ; tabac inconnu : non-fumeur. Simple, et légèrement
+défavorable à l'ajustement.
+
+Les quantités sont pour 2 000 kcal ; les grammes bruts figurent en variante. Légumineuses et noix sont comptées en
 équivalents de 28 g de viande, l'unité de l'USDA : l'échange simulé se fait portion pour portion.
 
 ### Le modèle
@@ -92,13 +102,13 @@ corpulence et maladies. **Le modèle principal s'arrête avant ce dernier bloc**
 **Témoin positif.** Le tabac doit tuer : 2,05 [1,81 ; 2,33], et 13,9 pour les maladies respiratoires. Ce contrôle est bloquant.
 
 **Témoin négatif.** Les accidents ne devraient pas dépendre de la viande. Or : 1,42 [1,08 ; 1,87], sur 103 décès. Deux lectures, hasard ou confusion résiduelle, et la même
-conséquence : on ne peut pas présenter un rapport de 1,20 pour le cœur comme causal. Le témoin a été choisi avant de voir ce résultat, et il est rapporté parce qu'il gêne.
+conséquence : cela empêche de présenter le 1,20 du cœur comme causal. Sans pondération, le lien avec les accidents vaut 1,33 [0,98 ; 1,81] : le signal d'alarme est lui-même fragile. Le témoin a été choisi avant de voir ce résultat, et il est rapporté parce qu'il gêne.
 
 **Puissance.** La part λ de signal dans la moyenne de deux rappels se déduit de leur corrélation : 0,22 pour la viande rouge. Un effet réel β apparaît à peu près
-comme λβ. Le plus petit effet réel détectable quatre fois sur cinq est donc 1,77 par 100 g/j. La simulation d'injection le confirme sans formule : un effet réel de 1,10
-ressort dans 15 % des simulations sur 40, un effet nul dans 5 %.
+comme λβ. Le plus petit effet réel détectable quatre fois sur cinq est donc 1,77 par 100 g/j. La simulation d'injection refait l'exercice avec le modèle complet (poids, grappes, covariables), 500 fois par effet : un
+effet réel de 1,10 ressort dans 6 % des cas [4 ; 9], un effet nul dans 4 %, un effet de 1,60 dans 65 %.
 
-La simulation est optimiste : elle suppose l'erreur aléatoire et ne contient aucune confusion.
+Elle reste optimiste : erreur supposée aléatoire, aucune confusion.
 
 ### Les graisses saturées
 
@@ -108,13 +118,14 @@ dans les essais en milieu contrôlé, comme le veut l'atténuation. Les personne
 ### Le remplacement simulé
 
 Femmes de 20 à 50 ans : la moitié de la viande rouge est retirée et remplacée gramme pour gramme (18 g par jour en moyenne, les menus d'une journée étant souvent sans viande rouge). Compositions
-de SR Legacy. « Sous le besoin » compare la moyenne de un ou deux jours au besoin moyen estimé des National Academies ; ces jours varient plus que l'habitude, donc
+de SR Legacy : bœuf haché à 20 % de gras, blanc de poulet, saumon sauvage, lentilles. Avec du bœuf à 5 % de gras et du cabillaud, le recul des saturées passe de 5,4 à 2,7 points et la part sous le besoin en B12
+passe à 22,5 % au lieu de 18,4 % avec le poisson. « Sous le besoin » compare la moyenne de un ou deux jours au besoin moyen estimé des National Academies ; ces jours varient plus que l'habitude, donc
 les niveaux sont surestimés. Le besoin en fer suppose un régime mixte ; il serait plus élevé avec du fer végétal.
 
 ## 4. Les études publiées
 
-Les chiffres de `litterature.RISQUES` ont été recopiés à la main, puis **vérifiés par programme** : chaque extrait doit se trouver mot pour mot dans le résumé PubMed de la bonne étude (29 sur 29),
-et un test vérifie que le chiffre recopié est bien celui de l'extrait. Les résumés appartiennent aux éditeurs et ne sont pas redistribués ; seul le résultat du contrôle l'est.
+Les chiffres de `litterature.RISQUES` ont été recopiés à la main, puis **vérifiés par programme** : chaque extrait doit se trouver mot pour mot dans le résumé PubMed de la bonne étude (30 sur 30),
+et un test vérifie que le chiffre recopié est bien celui de l'extrait. Les résumés appartiennent aux éditeurs et ne sont pas redistribués ; seul le résultat du contrôle l'est, avec une empreinte de chaque extrait : sur un clone neuf, un extrait modifié après coup fait échouer le contrôle.
 
 Ce n'est **pas** une revue systématique. Les études ont été choisies pour représenter les positions en présence, y compris contradictoires.
 
@@ -123,15 +134,15 @@ Ce n'est **pas** une revue systématique. Les études ont été choisies pour re
 **Livres.** Fréquences annuelles de Google Books, lissées sur cinq ans. Le corpus surreprésente l'édition savante et change de composition dans le temps.
 
 **Mots témoins.** Dix mots sans rapport avec l'alimentation, fixés avant de regarder leurs courbes. Trois sont plus corrélés à la baisse du bœuf que « saturated fat ». C'est l'argument central contre
-toute lecture causale de ces courbes.
+toute lecture causale de ces courbes. « eat red meat » les dépasse de peu (−0,91) et ses variations annuelles suivent celles du bœuf (−0,33, p = 0,012) ; corrigé des seize mots testés, p = 0,19.
 
 **PubMed.** Part des articles sur la viande rouge dont le titre ou le résumé contient risque, cancer, mortalité ou maladie. « fish consumption » sert de comparaison : sans elle, on prendrait
-l'évolution générale du vocabulaire médical pour un acharnement contre la viande.
+l'évolution générale du vocabulaire médical pour un acharnement contre la viande. Deux autres parts, cancer et cœur, testent l'idée d'un glissement de l'un à l'autre : elle est fausse, le cancer domine depuis les années 1980.
 
 ## 6. Ce que cette étude ne permet pas de dire
 
 * Qu'une personne devrait manger plus ou moins de viande rouge.
 * Que la viande rouge est sans danger : l'enquête ne verrait pas un effet modéré.
-* Que la viande rouge cause des maladies cardiovasculaires : le témoin négatif l'interdit.
+* Que la viande rouge cause des maladies cardiovasculaires : le témoin négatif empêche de conclure.
 * Que les aliments français ont les mêmes teneurs que les aliments américains.
 * Qui a « causé » le recul du bœuf : prix, goûts, santé et volaille ne sont pas séparés.

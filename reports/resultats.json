@@ -418,41 +418,41 @@
   "total": 5635,
   "denrees": 1932,
   "par_niveau": {
-   "peu transformé": 3099,
-   "ultra-transformé": 1530,
-   "transformé": 1006
+   "peu transformé": 3148,
+   "ultra-transformé": 1511,
+   "transformé": 976
   }
  },
  "ecart_transformation": [
   {
    "niveau": "transformé",
-   "ecart_pct": -31.070342573272292,
-   "bas": -36.31977806934699,
-   "haut": -25.25741932416561,
-   "denrees": 1905
+   "ecart_pct": -30.76553757574887,
+   "bas": -36.97174649589435,
+   "haut": -24.631301312676435,
+   "denrees": 1897
   },
   {
    "niveau": "ultra-transformé",
-   "ecart_pct": -30.41141486554376,
-   "bas": -36.90155547112497,
-   "haut": -21.813665983993236,
-   "denrees": 1905
+   "ecart_pct": -31.36148985206547,
+   "bas": -38.02791335211071,
+   "haut": -23.756024749446258,
+   "denrees": 1897
   }
  ],
  "ecart_mineraux": [
   {
    "niveau": "transformé",
-   "ecart_pct": -34.51598941585643,
-   "bas": -40.429005131572836,
-   "haut": -28.85081090828816,
-   "denrees": 1817
+   "ecart_pct": -35.16216286441672,
+   "bas": -40.79037349141794,
+   "haut": -28.24268110815381,
+   "denrees": 1809
   },
   {
    "niveau": "ultra-transformé",
-   "ecart_pct": -41.38786298514581,
-   "bas": -47.11589001860689,
-   "haut": -35.165415630101734,
-   "denrees": 1817
+   "ecart_pct": -42.205958369084094,
+   "bas": -47.66801449173986,
+   "haut": -35.47695070227578,
+   "denrees": 1809
   }
  ],
  "paires": {
@@ -1541,6 +1541,78 @@
    "grammes_retires": 17.607501907421593
   }
  ],
+ "echange_maigre": [
+  {
+   "scenario": "régime actuel",
+   "satures_pct": 11.060922851374631,
+   "satures_sup_10": 0.6188281963654525,
+   "fer_mg": 13.174679072703965,
+   "fer_mg_sous_besoin": 0.1834427347946612,
+   "zinc_mg": 9.855910960609634,
+   "zinc_mg_sous_besoin": 0.24944279558463175,
+   "b12_ug": 4.325053157344017,
+   "b12_ug_sous_besoin": 0.18909493500179198,
+   "fibres_g": 15.055459244555376,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  },
+  {
+   "scenario": "volaille",
+   "satures_pct": 10.897777210707073,
+   "satures_sup_10": 0.5942597147532366,
+   "fer_mg": 12.859504788561118,
+   "fer_mg_sous_besoin": 0.20192966792325778,
+   "zinc_mg": 8.899823607036641,
+   "zinc_mg_sous_besoin": 0.32392790537059185,
+   "b12_ug": 3.9500133667159374,
+   "b12_ug_sous_besoin": 0.2453574680463862,
+   "fibres_g": 15.055459244555376,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  },
+  {
+   "scenario": "poisson",
+   "satures_pct": 10.888410471021146,
+   "satures_sup_10": 0.5919328128373815,
+   "fer_mg": 12.762663528070298,
+   "fer_mg_sous_besoin": 0.20856373597574304,
+   "zinc_mg": 8.82587209902547,
+   "zinc_mg_sous_besoin": 0.33506549717372724,
+   "b12_ug": 4.07502663025863,
+   "b12_ug_sous_besoin": 0.22458208327539825,
+   "fibres_g": 15.055459244555376,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  },
+  {
+   "scenario": "légumineuses",
+   "satures_pct": 10.866120967840104,
+   "satures_sup_10": 0.5901251493165969,
+   "fer_mg": 13.262716582241072,
+   "fer_mg_sous_besoin": 0.17856195185995255,
+   "zinc_mg": 8.94736386218668,
+   "zinc_mg_sous_besoin": 0.32001077718971116,
+   "b12_ug": 3.8901478602307042,
+   "b12_ug_sous_besoin": 0.2560035208363853,
+   "fibres_g": 16.446451895241683,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  },
+  {
+   "scenario": "rien à la place",
+   "satures_pct": 10.991266063595607,
+   "satures_sup_10": 0.6042038670179798,
+   "fer_mg": 12.676386768723933,
+   "fer_mg_sous_besoin": 0.2126009096382139,
+   "zinc_mg": 8.723748587962426,
+   "zinc_mg_sous_besoin": 0.3464919375731243,
+   "b12_ug": 3.8901478602307042,
+   "b12_ug_sous_besoin": 0.2560035208363853,
+   "fibres_g": 15.055459244555376,
+   "effectif": 7874,
+   "grammes_retires": 17.607501907421593
+  }
+ ],
  "reperes": [
   {
    "serie": "animal fat",
@@ -1608,113 +1680,145 @@
    "expression": "eat red meat",
    "temoin": false,
    "niveau": -0.9081617438437258,
-   "variations": -0.3310278175045395,
-   "annees": 62
+   "variations": -0.3310278175045394,
+   "p_variations": 0.011896887700901021,
+   "annees": 62,
+   "p_corrige": 0.19035020321441634
   },
   {
    "expression": "parking",
    "temoin": true,
    "niveau": -0.878390369510253,
-   "variations": -0.07191352693437365,
-   "annees": 62
+   "variations": -0.07191352693437368,
+   "p_variations": 0.5818003201586213,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "camera",
    "temoin": true,
    "niveau": -0.8594398024170182,
-   "variations": -0.08253248207276538,
-   "annees": 62
+   "variations": -0.08253248207276542,
+   "p_variations": 0.5271620296257647,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "jogging",
    "temoin": true,
    "niveau": -0.8234774840093014,
-   "variations": -0.027793999175504056,
-   "annees": 62
+   "variations": -0.027793999175504014,
+   "p_variations": 0.8316169506675035,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "red meat",
    "temoin": false,
    "niveau": -0.8051295886206922,
-   "variations": 0.10615178353517765,
-   "annees": 62
+   "variations": 0.10615178353517767,
+   "p_variations": 0.41551639828154974,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "saturated fat",
    "temoin": false,
    "niveau": -0.8038600682555781,
-   "variations": -0.08888463231845822,
-   "annees": 62
+   "variations": -0.0888846323184582,
+   "p_variations": 0.4957451949279182,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "elevator",
    "temoin": true,
    "niveau": -0.7702941468678745,
-   "variations": 0.08621499493674273,
-   "annees": 62
+   "variations": 0.08621499493674278,
+   "p_variations": 0.508829062228996,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "less red meat",
    "temoin": false,
    "niveau": -0.6174856626331399,
-   "variations": -0.11392249173514621,
-   "annees": 62
+   "variations": -0.11392249173514626,
+   "p_variations": 0.38200568443051414,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "processed meat",
    "temoin": false,
    "niveau": -0.48579402660140397,
-   "variations": 0.1626672796397629,
-   "annees": 62
+   "variations": 0.16266727963976285,
+   "p_variations": 0.21036925072899523,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "airport",
    "temoin": true,
    "niveau": -0.440407292599044,
    "variations": -0.03461584462133131,
-   "annees": 62
+   "p_variations": 0.7911291666754747,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "animal fat",
    "temoin": false,
    "niveau": -0.4296581131466329,
-   "variations": -0.2284114347044687,
-   "annees": 62
+   "variations": -0.22841143470446873,
+   "p_variations": 0.07663867717788153,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "battery",
    "temoin": true,
    "niveau": -0.2912858925794173,
-   "variations": 0.03652213035957019,
-   "annees": 62
+   "variations": 0.03652213035957022,
+   "p_variations": 0.7799079170479901,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "computer",
    "temoin": true,
    "niveau": 0.1776296506210417,
    "variations": 0.25616172420334815,
-   "annees": 62
+   "p_variations": 0.04629632948500779,
+   "annees": 62,
+   "p_corrige": 0.7407412717601246
   },
   {
    "expression": "plastic",
    "temoin": true,
    "niveau": 0.27807559602709575,
-   "variations": -0.15901393831928967,
-   "annees": 62
+   "variations": -0.15901393831928962,
+   "p_variations": 0.2209327705008363,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "satellite",
    "temoin": true,
    "niveau": 0.46784170902676686,
-   "variations": 0.04036479862730319,
-   "annees": 62
+   "variations": 0.04036479862730317,
+   "p_variations": 0.75742572110843,
+   "annees": 62,
+   "p_corrige": 1.0
   },
   {
    "expression": "insurance",
    "temoin": true,
    "niveau": 0.779491650555137,
-   "variations": -0.06441048924661713,
-   "annees": 62
+   "variations": -0.06441048924661714,
+   "p_variations": 0.6218943388608058,
+   "annees": 62,
+   "p_corrige": 1.0
   }
  ],
  "cadrage": [
@@ -1724,7 +1828,9 @@
    "satures_100k": 0.8773892405757429,
    "poisson_consommation_100k": 0.43869462028787143,
    "viande_rouge_risque": NaN,
-   "poisson_consommation_risque": NaN
+   "poisson_consommation_risque": NaN,
+   "viande_rouge_cancer": NaN,
+   "viande_rouge_coeur": NaN
   },
   {
    "annee": 1982,
@@ -1732,7 +1838,9 @@
    "satures_100k": 13.859545339305333,
    "poisson_consommation_100k": 2.3662638384179835,
    "viande_rouge_risque": 0.2692307692307692,
-   "poisson_consommation_risque": 0.2916666666666667
+   "poisson_consommation_risque": 0.2916666666666667,
+   "viande_rouge_cancer": 0.11538461538461539,
+   "viande_rouge_coeur": 0.07692307692307693
   },
   {
    "annee": 1992,
@@ -1740,7 +1848,9 @@
    "satures_100k": 26.54683124107632,
    "poisson_consommation_100k": 4.30489155260697,
    "viande_rouge_risque": 0.6153846153846154,
-   "poisson_consommation_risque": 0.40789473684210525
+   "poisson_consommation_risque": 0.40789473684210525,
+   "viande_rouge_cancer": 0.3974358974358974,
+   "viande_rouge_coeur": 0.19230769230769232
   },
   {
    "annee": 2002,
@@ -1748,7 +1858,9 @@
    "satures_100k": 31.123670612535058,
    "poisson_consommation_100k": 10.433503216702093,
    "viande_rouge_risque": 0.7181208053691275,
-   "poisson_consommation_risque": 0.5483870967741935
+   "poisson_consommation_risque": 0.5483870967741935,
+   "viande_rouge_cancer": 0.5805369127516778,
+   "viande_rouge_coeur": 0.12751677852348994
   },
   {
    "annee": 2012,
@@ -1756,7 +1868,9 @@
    "satures_100k": 32.09548682434415,
    "poisson_consommation_100k": 17.42326427607254,
    "viande_rouge_risque": 0.7182254196642686,
-   "poisson_consommation_risque": 0.5151209677419355
+   "poisson_consommation_risque": 0.5151209677419355,
+   "viande_rouge_cancer": 0.4676258992805755,
+   "viande_rouge_coeur": 0.18105515587529977
   },
   {
    "annee": 2022,
@@ -1764,7 +1878,9 @@
    "satures_100k": 28.143162360818888,
    "poisson_consommation_100k": 13.623084569081653,
    "viande_rouge_risque": 0.6106654082114205,
-   "poisson_consommation_risque": 0.6045918367346939
+   "poisson_consommation_risque": 0.6045918367346939,
+   "viande_rouge_cancer": 0.23029731005191129,
+   "viande_rouge_coeur": 0.18593676262387918
   }
  ]
 }

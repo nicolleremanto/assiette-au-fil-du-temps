@@ -56,6 +56,7 @@ Collecte de référence : 24 décembre 2026. `data/processed/manifeste.json` don
 | 1961 | l'AHA déconseille les saturées | [PMC9794145](https://pmc.ncbi.nlm.nih.gov/articles/PMC9794145/) |
 | 1967 | revue financée par l'industrie du sucre | [Kearns 2016](https://pubmed.ncbi.nlm.nih.gov/27617709/) |
 | 1977 | objectifs alimentaires du Sénat, deux éditions | [Oppenheimer 2014](https://pubmed.ncbi.nlm.nih.gov/24228658/) |
+| 2010 | méta-analyse sans lien entre saturées et cœur | [Siri-Tarino 2010](https://pubmed.ncbi.nlm.nih.gov/20071648/) |
 | 2015 | classement du CIRC | [communiqué](https://www.iarc.who.int/wp-content/uploads/2018/07/pr240_E.pdf) |
 | 2019 | NutriRECS | [PubMed](https://pubmed.ncbi.nlm.nih.gov/31569235/) |
 | 2026 | recommandations américaines 2025-2030 | [analyse de Harvard](https://nutritionsource.hsph.harvard.edu/2026/01/09/dietary-guidelines-for-americans-2025-2030-progress-on-added-sugar-protein-hype-saturated-fat-contradictions/) |
