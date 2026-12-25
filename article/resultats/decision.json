@@ -1,0 +1,15 @@
+{
+ "verdict": "uninformative",
+ "calibrated_ratio": 0.3206005808799227,
+ "bootstrap_low": 0.019744815987352882,
+ "bootstrap_high": 6.6669034756782715,
+ "ci_excludes_1": false,
+ "sign_replications": [
+  -1.0,
+  1.0
+ ],
+ "detectable_ratio_observed": 1.4560160727577018,
+ "size_factor_for_1_25": 2.8348033055344057,
+ "size_factor_for_1_25_calibrated": 361.68804792102617,
+ "detectable_ratio_calibrated": 69.66972805780007
+}
