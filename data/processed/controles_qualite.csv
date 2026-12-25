@@ -15,6 +15,7 @@ mortalité plausible,14.6 décès pour 1 000 personnes-années,ok,
 les défunts étaient plus âgés,22 ans d'écart à l'entrée,ok,
 au moins deux grappes par strate,0 strate(s) à grappe unique sur 105,ok,
 cause renseignée pour chaque décès,0 décès sans cause,ok,comptés dans la mortalité toutes causes seulement
+causes de décès codées dans les cycles analysés,0 absence(s) inexplicable(s),ok,
 témoin positif : le tabac tue,risque multiplié par 2.05 [1.81 ; 2.33],ok,
 extraits d'études retrouvés mot pour mot,30 sur 30,ok,
 séries de livres sans trou,0 série(s) incomplète(s),ok,

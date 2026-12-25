@@ -84,7 +84,10 @@ viande salée, fumée ou reconstituée, volaille comprise. Les quantités sont p
 équivalents de 28 g de viande, l'unité de l'USDA : l'échange simulé se fait portion pour portion.
 
 **Âge plafonné.** L'enquête code « 80 » toute personne de 80 ans et plus (85 en 2005-2006) : 2 197 personnes, 1 205 décès sur 3 756. À cet âge, le modèle compare donc des gens dont l'écart d'âge réel est inconnu. La variante
-« sans les 80 ans et plus » donne 1,04 [0,94 ; 1,15] toutes causes, 1,21 [0,97 ; 1,53] pour le cœur, 1,48 [1,13 ; 1,94] pour les accidents.
+« sans les 80 ans et plus » donne 1,04 [0,94 ; 1,15] toutes causes, 1,12 [0,89 ; 1,41] pour le cœur et les AVC, 1,48 [1,12 ; 1,95] pour les accidents.
+
+**Causes de décès.** Le fichier public détaille dix causes jusqu'au cycle 2013-2014, puis trois seulement : cœur, cancer, autres. Les causes détaillées (AVC, donc cardiovasculaire ; respiratoire ;
+accidents) s'étudient sur 2005-2014. Mortalité totale, cœur seul et cancer gardent tous les cycles. Une première version ignorait cette rupture : voir l'erratum du [journal](journal.md).
 
 **Réponses manquantes.** Diplôme inconnu : niveau moyen (3 sur 5) ; revenu et corpulence : médiane ; tabac inconnu : non-fumeur. Simple, et légèrement
 défavorable à l'ajustement.
@@ -100,14 +103,14 @@ corpulence et maladies. **Le modèle principal s'arrête avant ce dernier bloc**
 
 ### Trois épreuves pour le modèle
 
-**Témoin positif.** Le tabac doit tuer : 2,05 [1,81 ; 2,33], et 13,9 pour les maladies respiratoires. Ce contrôle est bloquant.
+**Témoin positif.** Le tabac doit tuer : 2,05 [1,81 ; 2,33], et 14,4 pour les maladies respiratoires. Ce contrôle est bloquant.
 
-**Témoin négatif.** Les accidents ne devraient pas dépendre de la viande. Or : 1,42 [1,08 ; 1,87], sur 103 décès. Deux lectures, hasard ou confusion résiduelle, et la même
-conséquence : cela empêche de présenter le 1,20 du cœur comme causal. Sans pondération, le lien avec les accidents vaut 1,33 [0,98 ; 1,81] : le signal d'alarme est lui-même fragile. Le témoin a été choisi avant de voir ce résultat, et il est rapporté parce qu'il gêne.
+**Témoin négatif.** Les accidents ne devraient pas dépendre de la viande. Or : 1,42 [1,07 ; 1,88], sur 103 décès. Deux lectures, hasard ou confusion résiduelle, et la même
+conséquence : cela empêche de lire comme causales les associations plus faibles trouvées pour le cœur (1,13 [0,93 ; 1,37] avec les AVC ; 1,21 [0,99 ; 1,49] pour le cœur seul). Sans pondération, le lien avec les accidents vaut 1,34 [0,98 ; 1,81] : le signal d'alarme est lui-même fragile. Le témoin a été choisi avant de voir ce résultat, et il est rapporté parce qu'il gêne.
 
-**Puissance.** La part λ de signal dans la moyenne de deux rappels se déduit de leur corrélation : 0,22 pour la viande rouge. Un effet réel β apparaît à peu près
-comme λβ. Le plus petit effet réel détectable quatre fois sur cinq est donc 1,77 par 100 g/j. La simulation d'injection refait l'exercice avec le modèle complet (poids, grappes, covariables), 500 fois par effet : un
-effet réel de 1,10 ressort dans 6 % des cas [4 ; 9], un effet nul dans 4 %, un effet de 1,60 dans 65 %.
+**Puissance.** La part λ de signal dans la moyenne de deux rappels se déduit de leur corrélation : 0,22 pour la viande rouge, mais 0,16 à covariables égales, la seule qui compte dans un modèle ajusté.
+Un effet réel β apparaît à peu près comme λβ. Le plus petit effet réel détectable quatre fois sur cinq est donc 2,1 par 100 g/j. La simulation d'injection refait l'exercice avec le modèle complet (poids, grappes, covariables), 500 fois par effet : un
+effet réel de 1,10 ressort dans 5 % des cas [4 ; 8], un effet nul dans 4 %, un effet de 1,60 dans 42 %.
 
 Elle reste optimiste : erreur supposée aléatoire, aucune confusion.
 

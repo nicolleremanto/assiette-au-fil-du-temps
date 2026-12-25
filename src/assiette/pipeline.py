@@ -59,7 +59,8 @@ def resultats(d: dict) -> dict:
     lignes = lambda t: t.to_dict("records")
     paires = features.paires(sr)
     sans = paires[paires["procede"] != "raffinage puis enrichissement"]
-    lam = {c: analyse.attenuation(p, c) for c in ("rouge", "charcuterie")}
+    avec_age = analyse.covariables(p).join(p["age"])
+    lam = {c: analyse.attenuation(p, c, avec_age) for c in ("rouge", "charcuterie")}
     m = analyse.mortalite(p, analyse.exposition(p).join(analyse.covariables(p)))
     return {
         "regime": lignes(analyse.bilan_regime(d["regime"])),
@@ -79,7 +80,7 @@ def resultats(d: dict) -> dict:
         "population": json.loads((config.PROCESSED / "population.json").read_text(encoding="utf-8")),
         "suivi_median_ans": float(p["mois"].median() / 12), "deces": int(p["deces"].sum()),
         "ajustements": lignes(analyse.ajustements_progressifs(p)), "temoins": lignes(analyse.temoins(p)),
-        "attenuation": lam,
+        "attenuation": lam, "attenuation_brute": {c: analyse.attenuation(p, c) for c in lam},
         "detectable": {c: {"declare": analyse.puissance(m.rapport(c)["erreur"]),
                            "reel": analyse.puissance(m.rapport(c)["erreur"], lam[c])} for c in lam},
         "substitutions": lignes(pd.concat([analyse.substitutions(p, c) for c in ("toutes causes", "accident")])), "profil": lignes(analyse.profil(p)),

@@ -1,5 +1,29 @@
 # Journal des décisions
 
+## 25 décembre 2026 : erratum
+
+**L'erreur.** `config.CAUSES` cherchait accidents, AVC et maladies respiratoires dans les sept cycles. Or le fichier public des décès ne distingue, pour 2015-2018, que le cœur, le cancer
+et « autres causes » : zéro accident, zéro AVC, zéro décès respiratoire sur les 319 décès retenus de ces deux cycles. Ces personnes comptaient donc comme à risque d'une cause qu'aucune ne pouvait
+présenter. Repéré par un relecteur, vérifié dans les fichiers bruts.
+
+| Résultat (viande rouge, 100 g/j) | Publié le 24 | Corrigé |
+| --- | --- | --- |
+| Cardiovasculaire (cœur + AVC) | 1,20 [1,00 ; 1,45], 1 132 décès | **1,13 [0,93 ; 1,37]**, 1 056 décès, 2005-2014 |
+| Cœur seul, tous les cycles | non donné | 1,21 [0,99 ; 1,49], 931 décès |
+| Accidents | 1,42 [1,08 ; 1,87] | 1,42 [1,07 ; 1,88], 2005-2014 |
+| Respiratoire, tabac | 13,9 | 14,4 |
+| Cardiovasculaire, sans les deux premières années | 1,12 [0,93 ; 1,35] | 1,08 [0,89 ; 1,32] |
+| Signal dans deux rappels (λ) | 0,22 | 0,16 à covariables égales |
+| Effet réel détectable 4 fois sur 5 | 1,77 | 2,14 |
+
+**Pourquoi elle est passée.** Le contrôle « cause renseignée pour chaque décès » était au vert : la cause *était* renseignée, par « autres ». Personne n'avait croisé cause et cycle.
+
+**Ce qui empêche qu'elle revienne.** `analyse.evenement` refuse de compter une cause là où elle n'est pas codée ; `quality.causes_codees` bloque la chaîne si une cause analysée est absente
+de cycles où le hasard ne l'explique pas ; trois tests reproduisent l'erreur.
+
+**Deux autres corrections.** L'exclusion des deux premières années laissait les survivants à risque dès l'examen, un temps où ils ne pouvaient pas mourir : l'entrée est maintenant décalée. Et la
+puissance utilisait la part de signal *brute* : dans un modèle ajusté, seule compte la part à covariables égales, plus faible.
+
 ## 24 décembre 2026
 
 | Décision | Raison |

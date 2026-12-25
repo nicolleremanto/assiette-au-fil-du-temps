@@ -223,7 +223,7 @@ def ajustements(t: pd.DataFrame):
         for a, c, d, mot in (("rouge", ORANGE, 0.14, "viande rouge (100 g/j)"),
                              ("charcuterie", BLEU, -0.14, "charcuterie (50 g/j)")):
             _foret(ax, noms, t[(t["cause"] == cause) & (t["aliment"] == a)], c, d, mot)
-        ax.set_title(f"mortalité {cause}", loc="left", fontsize=11)
+        ax.set_title(f"mortalité {cause}" + (" (cycles 2005-2014)" if cause == "cardiovasculaire" else ""), loc="left", fontsize=11)
         _log(ax, [0.8, 0.9, 1, 1.2, 1.5])
         ax.set_xlabel("rapport de risque de décès")
         ax.margins(x=0.09)
@@ -252,9 +252,10 @@ def temoins(t: pd.DataFrame):
     n = t[t["variable"] == "rouge"].set_index("cause")["evenements"]
     axes[0].set_yticks(np.arange(len(causes))[::-1], [f"{c} ({n[c]} décès)" for c in causes], color=ENCRE)
     axes[0].tick_params(axis="y", length=0)
-    _habiller(fig, "Signal d'alarme : manger de la viande rouge « prédit » aussi les morts par accident",
-              "Même modèle pour chaque cause de décès. En bleu, le témoin négatif : aucun mécanisme ne relie "
-              "l'assiette aux accidents. Mode de vie mal corrigé ou hasard, ce lien empêche de conclure pour les autres", CDC)
+    _habiller(fig, "Signal d'alarme : la viande rouge « prédit » aussi les morts par accident",
+              "Même modèle pour chaque cause de décès. En bleu, le témoin négatif : aucun mécanisme direct ne relie "
+              "l'assiette aux accidents. Mode de vie mal corrigé ou hasard, ce lien empêche de conclure pour les autres. "
+              "AVC, respiratoire et accidents : cycles 2005-2014 seulement, les autres ne les codent pas", CDC)
     return fig
 
 
@@ -426,7 +427,7 @@ def tout() -> dict:
     style()
     d = charger_tout()
     p, alim, sr = d["adultes"], d["aliments"], d["sr_legacy"]
-    lam = {c: analyse.attenuation(p, c) for c in ("rouge", "charcuterie")}
+    lam = {"rouge": analyse.attenuation(p, "rouge", analyse.covariables(p).join(p["age"]))}
     t = features.paires(sr)
     figures = {
         "01_regime": regime(analyse.bilan_regime(d["regime"])),

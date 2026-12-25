@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from assiette import analyse, config
+from assiette import analyse, config, cox
 from conftest import fabriquer_adultes
 
 
@@ -32,6 +32,15 @@ def test_attenuation():
     assert abs(analyse.attenuation(bruit, "rouge")) < 0.03
 
 
+def test_attenuation_a_covariables_egales():
+    """La covariable explique la moitié de l'habitude : il reste 0,5 de signal pour 0,5 de bruit."""
+    rng = np.random.default_rng(1)
+    c = rng.normal(0, np.sqrt(0.5), 60000)
+    habitude = c + rng.normal(0, np.sqrt(0.5), 60000)
+    p = pd.DataFrame({f"rouge_j{j}": habitude + rng.normal(0, 1, 60000) for j in (1, 2)})
+    assert analyse.attenuation(p, "rouge", pd.DataFrame({"c": c})) == pytest.approx(0.5, abs=0.02)
+
+
 def test_puissance_croit_avec_l_erreur_de_mesure():
     assert analyse.puissance(0.05) == pytest.approx(np.exp(2.8016 * 0.05))
     assert analyse.puissance(0.05, 0.25) == pytest.approx(analyse.puissance(0.2))
@@ -44,9 +53,41 @@ def test_blocs_cumulatifs(adultes):
 
 
 def test_evenement_par_cause(adultes):
-    parts = [analyse.evenement(adultes, c).sum() for c in config.CAUSES if c != "toutes causes"]
+    parts = [analyse.evenement(adultes, c).sum() for c in config.CAUSES if c not in ("toutes causes", "cœur")]
     assert 0 < sum(parts) < analyse.evenement(adultes, "toutes causes").sum()
     assert not analyse.evenement(adultes, "accident")[adultes["deces"] == 0].any()
+
+
+def recents(p, cycle=2017):
+    """Comme le fichier public : après 2014, tout sauf le cœur et le cancer devient « autres causes » (10)."""
+    q = p.assign(cycle=cycle, strate=p["strate"] + 100)
+    return pd.concat([p, q.assign(cause=q["cause"].where(q["cause"].isin([0, 1, 2]), 10))], ignore_index=True)
+
+
+def test_cause_non_codee_refusee(adultes):
+    """L'erreur publiée le 24 décembre 2026 : compter zéro accident là où ils ne sont pas codés."""
+    with pytest.raises(ValueError, match="n'est pas codée"):
+        analyse.evenement(recents(adultes), "accident")
+    analyse.evenement(recents(adultes), "cœur")
+
+
+def test_cycles_sans_detail_n_influencent_pas_les_causes_detaillees(adultes):
+    p = recents(adultes)
+    f = lambda t, c: analyse.mortalite(t, analyse.exposition(t).join(analyse.covariables(t)), c).rapport("rouge")
+    assert f(p, "accident")["beta"] == pytest.approx(f(adultes, "accident")["beta"])
+    assert f(p, "cœur")["evenements"] == 2 * f(adultes, "cœur")["evenements"]
+
+
+def test_delai_retarde_l_entree():
+    """Exclure les décès précoces sans décaler l'entrée laisserait du temps où l'on ne peut pas mourir."""
+    p = fabriquer_adultes(6000, np.log(2), graine=6)
+    x = analyse.exposition(p).join(analyse.covariables(p))
+    g = p["mois"] > 24
+    attendu = cox.ajuster(x[g], p["age"][g] * 12 + 24, p["age"][g] * 12 + p["mois"][g], p["deces"][g] == 1,
+                          p["poids"][g], p["strate"][g], p["grappe"][g]).rapport("rouge")
+    obtenu = analyse.mortalite(p, x, delai=24).rapport("rouge")
+    assert obtenu == pytest.approx(attendu)
+    assert obtenu["beta"] != pytest.approx(analyse.mortalite(p[g], x[g]).rapport("rouge")["beta"], abs=1e-6)
 
 
 def test_profil_standardise_sur_l_age(adultes):

@@ -130,7 +130,19 @@ def covariables(p: pd.DataFrame, jusqua: str = COMPLET) -> pd.DataFrame:
     raise KeyError(jusqua)
 
 
+def comparable(p: pd.DataFrame, cause: str) -> pd.Series:
+    """Les personnes dont le fichier public dirait qu'elles sont mortes de cette cause."""
+    codes = config.CAUSES[cause]
+    if codes is None or set(codes) <= config.CODES_TOUS_CYCLES:
+        return pd.Series(True, index=p.index)
+    return p["cycle"] <= config.DERNIER_CYCLE_DETAILLE
+
+
 def evenement(p: pd.DataFrame, cause: str) -> pd.Series:
+    """Décès par cette cause. Refuse les cycles où elle n'est pas codée, au lieu d'y compter zéro."""
+    if not comparable(p, cause).all():
+        raise ValueError(f"« {cause} » n'est pas codée après le cycle {config.DERNIER_CYCLE_DETAILLE} : "
+                         "restreindre la population avec comparable()")
     codes = config.CAUSES[cause]
     return (p["deces"] == 1) & (True if codes is None else p["cause"].isin(codes))
 
@@ -141,9 +153,18 @@ def exposition(p: pd.DataFrame) -> pd.DataFrame:
                          "charcuterie": p["charcuterie"] / config.PORTION_CHARCUTERIE})
 
 
-def mortalite(p: pd.DataFrame, x: pd.DataFrame, cause: str = "toutes causes", plan: bool = True) -> cox.Ajustement:
-    entree = p["age"] * 12
-    return cox.ajuster(x, entree, entree + p["mois"], evenement(p, cause),
+def mortalite(p: pd.DataFrame, x: pd.DataFrame, cause: str = "toutes causes", plan: bool = True,
+              delai: float = 0) -> cox.Ajustement:
+    """Modèle de Cox sur l'échelle de l'âge, limité aux cycles où la cause est codée.
+
+    « delai » écarte les premiers mois de suivi : seuls les survivants restent, et ils n'entrent dans
+    l'ensemble à risque qu'après ce délai. Les y laisser dès l'examen leur prêterait un temps où, par
+    construction, ils ne pouvaient pas mourir.
+    """
+    garde = comparable(p, cause) & (p["mois"] > delai)
+    p, x = p[garde], x[garde]
+    age = p["age"] * 12
+    return cox.ajuster(x, age + delai, age + p["mois"], evenement(p, cause),
                        **({"poids": p["poids"], "strates": p["strate"], "grappes": p["grappe"]} if plan else {}))
 
 
@@ -165,13 +186,17 @@ def temoins(p: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(lignes)
 
 
-def attenuation(p: pd.DataFrame, colonne: str) -> float:
+def attenuation(p: pd.DataFrame, colonne: str, x: pd.DataFrame | None = None) -> float:
     """Part de la variance d'une moyenne de deux jours qui reflète l'habitude, non le menu du jour.
 
     Un seul repas de la veille décrit mal ce qu'on mange d'ordinaire. Si l'erreur est aléatoire,
-    un effet réel β n'apparaît dans les données que sous la forme λβ.
+    un effet réel β n'apparaît dans les données que sous la forme λβ. Dans un modèle ajusté, c'est la
+    part *à covariables égales* qui compte (x) : l'ajustement retire du signal, pas du bruit.
     """
     j = p[[f"{colonne}_j1", f"{colonne}_j2"]].replace([np.inf, -np.inf], np.nan).dropna()
+    if x is not None:
+        z = np.column_stack([np.ones(len(j)), x.loc[j.index].to_numpy(float)])
+        j = j - z @ np.linalg.lstsq(z, j.to_numpy(), rcond=None)[0]
     entre = np.cov(j.to_numpy().T)[0, 1]
     dedans = np.var(j.iloc[:, 0] - j.iloc[:, 1], ddof=1) / 2
     return float(entre / (entre + dedans / 2))

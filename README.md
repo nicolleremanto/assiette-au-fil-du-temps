@@ -9,6 +9,12 @@ de santé expliquerait le tout.
 Le rapport complet est le notebook [`notebooks/rapport.ipynb`](notebooks/rapport.ipynb). Ce README en donne la version courte, lisible
 sans connaissance en nutrition ni en statistiques. **Rien ici n'est un conseil médical.**
 
+> **Erratum du 25 décembre 2026.** La version publiée la veille annonçait un risque cardiovasculaire de 1,20 [1,00 ; 1,45] pour 100 g de viande rouge par jour. **Ce chiffre
+> était faux.** Le fichier public des décès ne détaille plus les causes après le cycle 2013-2014 : accidents, AVC et maladies respiratoires y sont fondus dans « autres causes ». Nous
+> comptions donc zéro AVC et zéro accident chez les participants de 2015-2018, au lieu de les écarter. Corrigé, le risque cardiovasculaire est de **1,13 [0,93 ; 1,37]** ; celui des accidents
+> reste à 1,42 [1,07 ; 1,88]. L'exclusion des deux premières années de suivi était aussi mal codée, et la puissance surestimée. La conclusion ne change pas (l'enquête ne peut pas
+> trancher), mais l'indice cardiovasculaire est plus faible qu'annoncé. Un contrôle bloquant et des tests empêchent désormais cette erreur. Détail dans le [journal](docs/journal.md).
+
 ## Sommaire
 
 1. [En bref](#en-bref)
@@ -32,8 +38,8 @@ charcuterie.
 | Le régime a-t-il changé ? | Les huiles végétales passent de 6 à 12 % des calories en France depuis 1961. La viande rouge a reculé d'un quart depuis 1980, la volaille a pris le relais | Ce que les gens avalent vraiment : on mesure la nourriture disponible |
 | Le transformé est-il plus pauvre ? | Oui : −31 % de micronutriments par calorie à famille égale, −52 % de vitamine C en médiane pour une mise en conserve | Que l'ultra-transformé est pire que le transformé : sur ce critère, ils se valent |
 | Les légumes se sont-ils vidés ? | Pas d'effondrement entre 1997 et 2018 | L'évolution depuis 1950 : la base ne remonte pas assez loin |
-| Moins de viande rouge, meilleure santé ? | Aucun lien visible avec la mortalité totale : 1,02 [0,93 ; 1,11] pour 100 g par jour | Que la viande est sans danger : un effet de +10 % n'aurait été vu que dans 6 % des cas |
-| Et pour le cœur ? | 1,20 [1,00 ; 1,45] | Que c'est la viande : le même modèle la relie aussi aux morts par accident (1,42), ce qui empêche de conclure |
+| Moins de viande rouge, meilleure santé ? | Aucun lien visible avec la mortalité totale : 1,02 [0,93 ; 1,11] pour 100 g par jour | Que la viande est sans danger : un effet de +10 % n'aurait été vu que dans 5 % des cas |
+| Et pour le cœur ? | Rien de net : 1,13 [0,93 ; 1,37] pour le cœur et les AVC, 1,21 [0,99 ; 1,49] pour le cœur seul | Que c'est la viande : le même modèle la relie au moins autant aux morts par accident (1,42 [1,07 ; 1,88]) |
 | Pourquoi la diabolisation ? | Une peur, une hypothèse devenue consigne, des intérêts industriels. Le bœuf reculait avant que les livres n'en parlent autant | Ce qui a causé le recul : prix, goûts et santé ne sont pas séparés |
 
 ## Les questions et leur difficulté
@@ -55,7 +61,7 @@ qu'on n'y voit rien.
 2. **Mesurer** la densité en 16 micronutriments de 5 635 aliments, à famille égale, puis sur 26 paires avant/après, puis entre deux éditions de la même base.
 3. **Suivre** 34 343 adultes jusqu'à leur décès éventuel, avec trois épreuves qui peuvent disqualifier le résultat :
    * un *témoin positif* : le modèle retrouve-t-il que le tabac tue ?
-   * un *témoin négatif* : la viande « prédit »-elle des morts par accident, ce qui serait absurde ?
+   * un *témoin négatif* : la viande « prédit »-elle des morts par accident, ce qu'on n'attend guère ?
    * une *injection* : si l'on ajoute un effet connu, le modèle le retrouve-t-il ?
 4. **Confronter** aux études publiées, dont chaque chiffre est vérifié mot pour mot dans PubMed.
 5. **Dater** le discours, et le soumettre à des mots témoins comme « parking » ou « jogging ».
@@ -74,7 +80,7 @@ Le détail est dans [`docs/methode.md`](docs/methode.md).
 **Le piège des valeurs recopiées.** Entre les éditions 1997 et 2018, les trois quarts des teneurs sont identiques. Comparer les tables entières « prouverait » que rien n'a changé.
 L'analyse porte sur les autres.
 
-**Contrôles.** Vingt contrôles, aucun échec, deux alertes. L'une concerne nos résultats : pour le **monde** en 1961-1963, la somme par aliment est 7,4 % sous le total officiel, ce qui grossit un peu les parts de départ.
+**Contrôles.** Vingt et un contrôles, aucun échec, deux alertes. L'une concerne nos résultats : pour le **monde** en 1961-1963, la somme par aliment est 7,4 % sous le total officiel, ce qui grossit un peu les parts de départ.
 L'autre concerne 26 pays non étudiés ici, dont les céréales locales manquent à la source. Ils sont dans
 [`controles_qualite.csv`](data/processed/controles_qualite.csv), et chacun est testé sur une anomalie fabriquée.
 
@@ -137,7 +143,7 @@ baisses de [6 à 38 %](https://pubmed.ncbi.nlm.nih.gov/15637215/), ou de [moiti�
 
 **Comment lire.** À 1, aucun lien. À 1,20, 20 % de décès en plus. De haut en bas, on tient compte de davantage de différences entre les personnes.
 
-**Ce qu'on en conclut.** Rien sur la mortalité totale. Pour le cœur, 1,20, à la limite du seuil. Mais la viande rouge vient avec un mode de vie :
+**Ce qu'on en conclut.** Rien de net, ni sur la mortalité totale, ni sur les décès cardiovasculaires : 1,13 [0,93 ; 1,37], sur les cycles 2005-2014, les seuls où les AVC sont codés. De plus, la viande rouge vient avec un mode de vie :
 
 ![Mode de vie selon la viande rouge consommée](reports/figures/07_profil.png)
 
@@ -145,12 +151,13 @@ baisses de [6 à 38 %](https://pubmed.ncbi.nlm.nih.gov/15637215/), ou de [moiti�
 
 ![Le même modèle pour chaque cause de décès, dont les accidents](reports/figures/09_temoins.png)
 
-**Ce qu'on en conclut.** Le tabac double la mortalité : le modèle fonctionne. Mais la viande rouge « prédit » aussi les **morts par accident** (1,42 [1,08 ; 1,87]). Aucun mécanisme ne
-l'explique. Soit c'est le hasard (103 décès), soit le modèle capte un mode de vie qu'on n'a pas su mesurer. Dans les deux cas, le 1,20 du cœur ne peut pas être interprété comme un effet.
+**Ce qu'on en conclut.** Le tabac double la mortalité : le modèle fonctionne. Mais la viande rouge « prédit » aussi les **morts par accident** (1,42 [1,07 ; 1,88]). Aucun
+mécanisme direct évident ne l'explique. Soit c'est le hasard (103 décès), soit le modèle capte un mode de vie qu'on n'a pas su mesurer : travail physique, vie rurale, alcool. Dans les deux cas, on ne peut pas
+lire comme un effet de la viande les associations, plus faibles, trouvées pour le cœur : 1,21 [0,99 ; 1,49] pour le cœur seul, sur tous les cycles.
 
 ![Effet retrouvé par le modèle quand on introduit un effet connu](reports/figures/10_injection.png)
 
-Et l'absence de lien ne rassure pas davantage : avec deux jours de menus, un effet réel de +10 % ne serait détecté que dans 6 % des cas, à peine plus que le hasard. Pour l'être quatre fois sur cinq, il devrait atteindre +77 %.
+Et l'absence de lien ne rassure pas davantage : avec deux jours de menus, un effet réel de +10 % ne serait détecté que dans 5 % des cas, à peine plus que le hasard. Pour l'être quatre fois sur cinq, il devrait plus que doubler le risque (2,1).
 
 ### 7. Ce que disent les études mieux armées
 
@@ -240,7 +247,7 @@ src/assiette/
 ├── analyse.py       les quatre questions
 ├── litterature.py   études citées, extraits et vérification
 ├── robustesse.py    variantes et injection d'effets connus
-├── quality.py       vingt contrôles de qualité
+├── quality.py       vingt et un contrôles de qualité
 ├── viz.py           quinze figures
 └── pipeline.py      orchestration (python -m assiette.pipeline)
 

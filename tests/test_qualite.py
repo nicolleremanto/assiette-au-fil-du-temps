@@ -79,6 +79,16 @@ def test_nhanes(adultes, nom, abime):
     assert controle(abime(adultes)) != quality.OK
 
 
+def test_cause_absente_d_un_cycle(adultes, monkeypatch):
+    """Aurait bloqué la publication : aucun accident dans des cycles qu'on croyait détaillés."""
+    recent = adultes.assign(cycle=2017, cause=adultes["cause"].where(adultes["cause"].isin([0, 1, 2]), 10))
+    p = pd.concat([adultes, recent], ignore_index=True)
+    assert quality.causes_codees(p)["statut"] == quality.OK
+    monkeypatch.setattr(config, "DERNIER_CYCLE_DETAILLE", 2017)
+    c = quality.causes_codees(p)
+    assert c["statut"] == quality.ECHEC and "accident (code 4) en 2017" in c["commentaire"]
+
+
 def test_temoin_positif():
     p = fabriquer_adultes(12000, graine=5)
     assert quality.tabac_retrouve(p)["statut"] == quality.OK

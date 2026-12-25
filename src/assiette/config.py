@@ -66,8 +66,13 @@ GRAMMES_PAR_ONCE = 28.35       # une « once-équivalent » USDA de viande : 28,
 PORTION_ROUGE, PORTION_CHARCUTERIE = 100, 50   # g/jour, unités usuelles des méta-analyses
 KCAL_REFERENCE = 2000
 KCAL_PLAUSIBLES = (500, 6000)
-CAUSES = {"toutes causes": None, "cardiovasculaire": (1, 5), "cancer": (2,),
+CAUSES = {"toutes causes": None, "cœur": (1,), "cancer": (2,), "cardiovasculaire": (1, 5),
           "respiratoire chronique": (3,), "accident": (4,)}
+# Le fichier public des décès ne détaille les causes que jusqu'au cycle 2013-2014. Ensuite, tout ce qui
+# n'est ni le cœur (1) ni un cancer (2) est versé dans « autres causes » (10) : un accident ou un AVC
+# y est invisible. Ces causes ne s'étudient donc que sur les cycles où elles sont codées.
+DERNIER_CYCLE_DETAILLE = 2013
+CODES_TOUS_CYCLES = {1, 2}
 
 # --- Discours -------------------------------------------------------------------------------
 NGRAMS_EN = ["red meat", "saturated fat", "animal fat", "processed meat", "less red meat", "eat red meat"]

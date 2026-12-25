@@ -116,6 +116,28 @@ def nhanes(p: pd.DataFrame) -> list[dict]:
     ]
 
 
+def causes_codees(p: pd.DataFrame) -> dict:
+    """Une cause analysée doit apparaître dans chaque cycle où on la cherche.
+
+    Zéro décès par accident dans un cycle n'est pas une bonne nouvelle, c'est une cause non codée. On
+    compare le zéro au nombre attendu d'après les autres cycles (probabilité de Poisson < 1 sur 1 000).
+    """
+    absents = []
+    morts = p[p["deces"] == 1]
+    for cause, codes in config.CAUSES.items():
+        if codes is None:
+            continue
+        m = morts[analyse.comparable(morts, cause)]
+        for code in codes:
+            n = m["cause"].eq(code).groupby(m["cycle"]).agg(["sum", "size"])
+            autres = (n["sum"].sum() - n["sum"]) / (n["size"].sum() - n["size"]).clip(lower=1)
+            vides = n["sum"] == 0      # cycles vides pris ensemble : isolé, un cycle court peut l'être par hasard
+            if np.exp(-(autres * n["size"])[vides].sum()) < 1e-3:
+                absents.append(f"{cause} (code {code}) en {', '.join(map(str, n.index[vides]))}")
+    return _controle("causes de décès codées dans les cycles analysés", f"{len(absents)} absence(s) inexplicable(s)",
+                     OK if not absents else ECHEC, ", ".join(absents))
+
+
 def tabac_retrouve(p: pd.DataFrame) -> dict:
     """Témoin positif : un effet connu, d'ampleur connue, doit ressortir."""
     m = analyse.mortalite(p, analyse.exposition(p).join(analyse.covariables(p))).rapport("fumeur")
@@ -146,6 +168,6 @@ def controler_tout(d: dict) -> pd.DataFrame:
               postes_ranges(d["regime"]), *regime_contre_macro(d["regime"], d["macro"]), rupture_fao(d["viande"]),
               energie_calculee(d["sr_legacy"]), couverture_nutriments(d["aliments"]), aliments_repere(d["aliments"]),
               relecture(d["aliments"], d["relecture"]),
-              *nhanes(d["adultes"]), tabac_retrouve(d["adultes"]), citations(d.get("resumes"), d.get("citations")),
+              *nhanes(d["adultes"]), causes_codees(d["adultes"]), tabac_retrouve(d["adultes"]), citations(d.get("resumes"), d.get("citations")),
               *series_discours(d["ngrams"], d["pubmed"])]
     return pd.DataFrame(lignes)
