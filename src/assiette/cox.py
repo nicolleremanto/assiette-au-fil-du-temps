@@ -21,6 +21,7 @@ class Ajustement:
     variance: np.ndarray
     evenements: int
     effectif: int
+    influence: np.ndarray | None = None      # contribution de chaque personne aux coefficients
 
     def rapport(self, nom: str) -> dict:
         """Rapport de risque (hazard ratio) et intervalle à 95 %."""
@@ -91,29 +92,35 @@ def ajuster(x: pd.DataFrame, entree, sortie, evenement, poids=None, strates=None
 
     beta = np.zeros(z.shape[1])
     courant = etat(beta)
-    for _ in range(iterations):
+    for tour in range(iterations):
         pas = np.linalg.solve(courant[5], courant[4])
         for _ in range(20):                               # demi-pas si la vraisemblance recule
             essai = etat(beta + pas)
             if np.isfinite(essai[6]) and essai[6] >= courant[6] - 1e-9:
                 break
             pas = pas / 2
+        gain = essai[6] - courant[6]
         beta, courant = beta + pas, essai
-        if np.abs(pas).max() < 1e-8:
+        # Une catégorie sans aucun décès a un coefficient infini : il file, la vraisemblance ne bouge plus
+        # et les autres coefficients non plus. On s'arrête là.
+        if np.abs(pas).max() < 1e-8 or (tour > 12 and gain < 1e-9 * abs(courant[6])):
             break
     else:
         raise RuntimeError("le modèle de Cox n'a pas convergé")
 
     r, moyenne, base, expose, _, info, _ = courant
     inverse = np.linalg.inv(info)
+    influence = None
     if strates is None:
         variance = inverse
     else:
         cumul_m = np.vstack([np.zeros(z.shape[1]), np.cumsum(base[:, None] * moyenne, axis=0)])
         residus = -(r[:, None] * (z * expose[:, None] - (cumul_m[fin] - cumul_m[debut])))
         residus[d] += w[d, None] * (z[d] - moyenne[np.searchsorted(temps, sortie[d])])
-        variance = inverse @ variance_de_plan(residus, strates, grappes) @ inverse
-    return Ajustement(noms, beta / echelle, variance / np.outer(echelle, echelle), int(d.sum()), len(z))
+        influence = residus @ inverse
+        variance = variance_de_plan(influence, strates, grappes)
+        influence = influence / echelle
+    return Ajustement(noms, beta / echelle, variance / np.outer(echelle, echelle), int(d.sum()), len(z), influence)
 
 
 def regression(y, x: pd.DataFrame, poids, strates, grappes) -> tuple[pd.Series, pd.Series]:

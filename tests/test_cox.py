@@ -75,3 +75,14 @@ def test_variance_de_plan_a_la_main():
     """Une strate, deux grappes de totaux 1 et 3 : 2/(2−1) × [(1−2)² + (3−2)²] = 4."""
     v = cox.variance_de_plan(np.array([[1.0], [2.0], [1.0]]), [0, 0, 0], [1, 2, 2])
     assert v[0, 0] == pytest.approx(4)
+
+
+def test_categorie_sans_deces():
+    """Aucun décès dans une catégorie : son coefficient est infini, les autres doivent rester justes."""
+    x, e, s, d = donnees(3000)
+    vide = np.random.default_rng(5).random(3000) < 0.05
+    strates, grappes = np.arange(3000) % 30, np.arange(3000) % 60 // 30
+    avec = cox.ajuster(x.assign(vide=vide.astype(float)), e, s, d & ~vide, np.ones(3000), strates, grappes).rapport("a")
+    sans = cox.ajuster(x[~vide], e[~vide], s[~vide], d[~vide], np.ones((~vide).sum()), strates[~vide], grappes[~vide]).rapport("a")
+    assert avec["beta"] == pytest.approx(sans["beta"], abs=1e-3)
+    assert avec["erreur"] == pytest.approx(sans["erreur"], rel=0.02)
