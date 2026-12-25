@@ -60,3 +60,13 @@ Collecte de référence : 24 décembre 2026. `data/processed/manifeste.json` don
 | 2015 | classement du CIRC | [communiqué](https://www.iarc.who.int/wp-content/uploads/2018/07/pr240_E.pdf) |
 | 2019 | NutriRECS | [PubMed](https://pubmed.ncbi.nlm.nih.gov/31569235/) |
 | 2026 | recommandations américaines 2025-2030 | [analyse de Harvard](https://nutritionsource.hsph.harvard.edu/2026/01/09/dietary-guidelines-for-americans-2025-2030-progress-on-added-sugar-protein-hype-saturated-fat-contradictions/) |
+
+## Sources propres à l'article
+
+| Source | Usage |
+| --- | --- |
+| NHANES 1999-2004, `wwwn.cdc.gov` | aliments déclarés, tabac, alcool, activité ; première réplication |
+| NHANES III (1988-1994), `adult.dat` et `exam.dat` | fréquences de consommation ; seconde réplication. Énergie et nutriments vides dans le fichier public |
+| Décès liés, `ftp.cdc.gov` | suivi jusqu'au 31 décembre 2019. **Causes détaillées absentes en 2015-2018** |
+| FPED 2005-2006, `ars.usda.gov` | équivalents par aliment, appliqués à 1999-2004 |
+| PubMed (E-utilities) | `article/references.bib`, écrit et vérifié par `article/references.py` |

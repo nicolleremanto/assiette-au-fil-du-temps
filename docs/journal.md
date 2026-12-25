@@ -1,5 +1,21 @@
 # Journal des décisions
 
+## 25 décembre 2026 : article et réplication
+
+**Résultat.** Verdict du protocole : non informatif. Rapport cœur/accidents 0,91 [0,70 ; 1,19] pour 100 g déclarés, 0,32 [0,02 ; 6,67] après calibration. Signes opposés dans les deux réplications.
+
+**Ce que la réplication a changé.** Le lien viande-accidents de 2005-2014 (1,42 ici ; 1,35 avec le modèle de l'article) ne se retrouve pas (p combiné 0,82). Nous en avions fait un « signal d'alarme » : c'était trop en dire pour 103 décès. README, notebook, méthode et figure 9 sont corrigés.
+
+| Décision | Raison |
+| --- | --- |
+| Comparer les deux causes par un contraste, pas par deux tests | « l'un significatif, l'autre non » n'est pas une différence |
+| Dériver la viande de 1999-2004 des aliments déclarés | pas de fichier d'équivalents pour ces cycles ; méthode validée avant usage (r = 1,000 puis 0,994, écart +2,1 %) |
+| Ne pas ajuster NHANES III sur l'énergie | le champ est vide dans le fichier public ; mieux vaut le dire que l'inventer |
+| Ne pas ranger le protocole parmi les enregistrements officiels | c'est un commit horodaté, pas un registre |
+
+**Erreurs rencontrées.** Le modèle de Cox ne convergeait pas quand une catégorie ne comptait aucun décès (coefficient infini) : il s'arrête maintenant quand la vraisemblance ne bouge plus, et un test vérifie que les autres
+coefficients restent justes. Dans la courbe de spécifications, le lien « plus fort pour les accidents » n'apparaît que 47 fois sur 100 : il dépend du choix d'exprimer la viande par calorie. C'est écrit dans le manuscrit.
+
 ## 25 décembre 2026 : erratum
 
 **L'erreur.** `config.CAUSES` cherchait accidents, AVC et maladies respiratoires dans les sept cycles. Or le fichier public des décès ne distingue, pour 2015-2018, que le cœur, le cancer

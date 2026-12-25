@@ -15,6 +15,10 @@ sans connaissance en nutrition ni en statistiques. **Rien ici n'est un conseil m
 > reste à 1,42 [1,07 ; 1,88]. L'exclusion des deux premières années de suivi était aussi mal codée, et la puissance surestimée. La conclusion ne change pas (l'enquête ne peut pas
 > trancher), mais l'indice cardiovasculaire est plus faible qu'annoncé. Un contrôle bloquant et des tests empêchent désormais cette erreur. Détail dans le [journal](docs/journal.md).
 
+> **Suite, le même jour : l'alerte des accidents ne se réplique pas.** Refaite sur deux échantillons neufs, selon un [protocole](docs/protocole.md) écrit avant, l'association entre viande rouge et morts par accident disparaît
+> (p = 0,82). Nous l'avions lue comme un signe de mode de vie mal corrigé ; le hasard suffit à l'expliquer. La conclusion, elle, tient : l'enquête ne peut pas trancher. C'est l'objet d'un
+> [article](#larticle-et-sa-réplication).
+
 ## Sommaire
 
 1. [En bref](#en-bref)
@@ -22,10 +26,11 @@ sans connaissance en nutrition ni en statistiques. **Rien ici n'est un conseil m
 3. [La démarche](#la-démarche)
 4. [Les données](#les-données)
 5. [Les résultats en neuf points](#les-résultats-en-neuf-points)
-6. [Glossaire](#glossaire)
-7. [Reproduire](#reproduire)
-8. [Organisation du dépôt](#organisation-du-dépôt)
-9. [Limites](#limites)
+6. [L'article et sa réplication](#larticle-et-sa-réplication)
+7. [Glossaire](#glossaire)
+8. [Reproduire](#reproduire)
+9. [Organisation du dépôt](#organisation-du-dépôt)
+10. [Limites](#limites)
 
 ## En bref
 
@@ -39,7 +44,7 @@ charcuterie.
 | Le transformé est-il plus pauvre ? | Oui : −31 % de micronutriments par calorie à famille égale, −52 % de vitamine C en médiane pour une mise en conserve | Que l'ultra-transformé est pire que le transformé : sur ce critère, ils se valent |
 | Les légumes se sont-ils vidés ? | Pas d'effondrement entre 1997 et 2018 | L'évolution depuis 1950 : la base ne remonte pas assez loin |
 | Moins de viande rouge, meilleure santé ? | Aucun lien visible avec la mortalité totale : 1,02 [0,93 ; 1,11] pour 100 g par jour | Que la viande est sans danger : un effet de +10 % n'aurait été vu que dans 5 % des cas |
-| Et pour le cœur ? | Rien de net : 1,13 [0,93 ; 1,37] pour le cœur et les AVC, 1,21 [0,99 ; 1,49] pour le cœur seul | Que c'est la viande : le même modèle la relie au moins autant aux morts par accident (1,42 [1,07 ; 1,88]) |
+| Et pour le cœur ? | Rien de net : 1,13 [0,93 ; 1,37] pour le cœur et les AVC, 1,21 [0,99 ; 1,49] pour le cœur seul | Que c'est la viande, ni que ce n'est pas elle : sur 1999-2014, l'estimation est aussi forte pour les accidents (1,22 [0,97 ; 1,53]) que pour le cœur (1,11 [0,98 ; 1,27]) |
 | Pourquoi la diabolisation ? | Une peur, une hypothèse devenue consigne, des intérêts industriels. Le bœuf reculait avant que les livres n'en parlent autant | Ce qui a causé le recul : prix, goûts et santé ne sont pas séparés |
 
 ## Les questions et leur difficulté
@@ -155,6 +160,8 @@ baisses de [6 à 38 %](https://pubmed.ncbi.nlm.nih.gov/15637215/), ou de [moiti�
 mécanisme direct évident ne l'explique. Soit c'est le hasard (103 décès), soit le modèle capte un mode de vie qu'on n'a pas su mesurer : travail physique, vie rurale, alcool. Dans les deux cas, on ne peut pas
 lire comme un effet de la viande les associations, plus faibles, trouvées pour le cœur : 1,21 [0,99 ; 1,49] pour le cœur seul, sur tous les cycles.
 
+**Depuis, nous avons vérifié.** Dans deux échantillons neufs, ce lien avec les accidents ne se retrouve pas : la lecture « hasard » l'emporte (voir [l'article](#larticle-et-sa-réplication)).
+
 ![Effet retrouvé par le modèle quand on introduit un effet connu](reports/figures/10_injection.png)
 
 Et l'absence de lien ne rassure pas davantage : avec deux jours de menus, un effet réel de +10 % ne serait détecté que dans 5 % des cas, à peine plus que le hasard. Pour l'être quatre fois sur cinq, il devrait plus que doubler le risque (2,1).
@@ -203,6 +210,31 @@ par le rejoindre. Depuis le début des années 1980, le cancer y pèse plus que 
 
 **Limites.** Neuf dates choisies par nous. Un récit sourcé, pas une démonstration.
 
+## L'article et sa réplication
+
+Une seule question : dans cette enquête, le lien entre viande rouge et mort cardiovasculaire **se distingue-t-il** de celui observé avec les accidents, que la viande ne devrait pas provoquer ?
+
+Pour y répondre honnêtement, nous avons publié le [protocole](docs/protocole.md), règle de décision comprise, avant d'ouvrir deux échantillons neufs : NHANES 1999-2004 et NHANES III (1988-1994).
+
+![Viande rouge, cœur et accidents dans chaque échantillon (figure de l'article, en anglais)](article/figures/figure1_samples.png)
+
+**Comment lire.** Orange : cœur et AVC. Bleu : accidents. Vert : le rapport des deux. À 1, la viande est liée autant à l'un qu'à l'autre.
+
+| | Cœur et AVC | Accidents | Rapport des deux |
+| --- | ---: | ---: | ---: |
+| 1999-2014 réunis, 37 105 adultes | 1,11 [0,98 ; 1,27] | 1,22 [0,97 ; 1,53] | 0,91 [0,70 ; 1,19] |
+| Réplication 1999-2004 | 1,08 [0,91 ; 1,29] | 1,16 [0,85 ; 1,58] | 0,94 [0,66 ; 1,32] |
+| Réplication NHANES III (par fois et par jour) | 0,93 [0,82 ; 1,05] | 0,88 [0,46 ; 1,68] | 1,05 [0,54 ; 2,04] |
+
+**Ce qu'on en conclut.** Le résultat est *non informatif*, au sens fixé d'avance : les deux liens ne sont ni distincts, ni équivalents. À caractéristiques égales, l'habitude n'explique que 8 % de ce qu'une personne déclare un
+jour donné, 15 % avec deux jours. Une fois cette erreur corrigée, le rapport va de 0,02 à 6,67 : autant dire qu'on ne sait pas.
+
+**Ce qui nuance.** L'estimation pour le cœur dépasse 1 dans les 144 façons défendables de faire l'analyse, et l'intervalle exclut 1 pour le cœur seul jusqu'en 2018 (1,16 [1,01 ; 1,33]). Mais l'estimation pour les accidents est en médiane aussi forte (1,14
+contre 1,15).
+
+Le manuscrit, en anglais, est dans [`article/manuscript.md`](article/manuscript.md), avec son [supplément](article/supplement.md). Il n'a pas été relu par des pairs. Chacun de ses chiffres vient d'un fichier de résultats, contrôlé par
+[`verifier_chiffres.py`](article/verifier_chiffres.py).
+
 ## Glossaire
 
 | Terme | En clair |
@@ -224,7 +256,7 @@ cd assiette-au-fil-du-temps
 pip install -r requirements.txt
 ```
 
-Ouvrir `notebooks/rapport.ipynb` et faire **Run All** (Python 3.11 ou plus récent, environ une minute). Les tables nécessaires, environ 8 Mo, sont dans le dépôt.
+Ouvrir `notebooks/rapport.ipynb` et faire **Run All** (Python 3.11 ou plus récent, environ une minute). Les tables nécessaires, environ 11 Mo, sont dans le dépôt.
 
 Pour tout reconstruire depuis les sources (environ 350 Mo) :
 
@@ -233,7 +265,7 @@ make pipeline
 ```
 
 Le téléchargement dépend du débit des serveurs publics et reprend où il s'est arrêté ; le calcul prend environ cinq minutes, surtout pour les simulations de puissance. Autres cibles : `make rapide` (depuis les tables versionnées), `make tests`, `make qualite`, `make figures`,
-`make rapport`. À chaque poussée, GitHub Actions lance les tests et exécute le notebook sur un clone neuf.
+`make rapport`, `make article` (figures, tables et manuscrit depuis les résultats versionnés ; demande pandoc) et `make etude` (toutes les analyses de l'article, environ 30 minutes). À chaque poussée, GitHub Actions lance les tests et exécute le notebook sur un clone neuf.
 
 ## Organisation du dépôt
 
@@ -249,10 +281,15 @@ src/assiette/
 ├── robustesse.py    variantes et injection d'effets connus
 ├── quality.py       vingt et un contrôles de qualité
 ├── viz.py           quinze figures
+├── etude_donnees.py   article : NHANES 1999-2018 et NHANES III
+├── etude_modele.py    article : imputation, calibration, contraste entre causes
+├── etude.py           article : analyses du protocole (python -m assiette.etude)
+├── etude_figures.py   article : figures et tableaux en anglais
 └── pipeline.py      orchestration (python -m assiette.pipeline)
 
 notebooks/rapport.ipynb   le rapport
-docs/                     méthode, sources, journal des décisions
+article/                  manuscrit et supplément (anglais), résultats, références, contrôles
+docs/                     protocole, méthode, sources, journal des décisions
 data/processed/           tables légères versionnées
 reports/                  figures et resultats.json
 tests/                    tests sur données fabriquées
@@ -262,7 +299,7 @@ tests/                    tests sur données fabriquées
 
 Par ordre de gravité :
 
-1. **La question de santé reste ouverte.** Notre modèle échoue à son témoin négatif et ne verrait pas un effet modéré. Il exclut seulement un effet massif.
+1. **La question de santé reste ouverte.** Notre enquête ne sépare pas le cœur des accidents et ne verrait pas un effet modéré. Il exclut seulement un effet massif.
 2. **Un ou deux jours de menus par personne**, déclarés de mémoire. L'âge est plafonné à 80 ans dans l'enquête, or un tiers des décès surviennent au-delà ; sans ces personnes, les conclusions tiennent (1,04 [0,94 ; 1,15]).
 3. **Des Américains et des aliments américains** pour tout ce qui concerne la santé et les micronutriments. La France n'est étudiée que pour le régime.
 4. **Disponible n'est pas mangé** dans les données de la FAO, et le total mondial de 1961-1963 est incomplet de 7 %.
