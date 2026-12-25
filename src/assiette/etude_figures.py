@@ -59,7 +59,7 @@ def echantillons(p: dict, iii: dict):
     axes[0].set_yticks([3.35, 2.35, 1.35, 0], [n for n, _ in lignes], color=ENCRE)
     _log(axes[0], [0.7, 1, 1.5, 2])
     _log(axes[1], [0.6, 0.8, 1, 1.25, 1.6])
-    axes[0].set(xlabel="hazard ratio per 100 g/2000 kcal (NHANES III: per time/day)", title="Accidents stand out in 2005-2014 only")
+    axes[0].set(xlabel="hazard ratio per 100 g/2000 kcal (NHANES III: per time/day)", title="Red meat and death, by cause and sample")
     axes[1].set(xlabel="ratio of hazard ratios (cardiovascular / accident)", title="No sample separates the two causes")
     fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower left", ncols=2, fontsize=9)
     return fig
@@ -147,7 +147,7 @@ def panneau(p: dict):
     return fig
 
 
-def tables(p: dict, iii: dict, s: dict, d: dict) -> None:
+def tables(p: dict, iii: dict, s: dict, d: dict, comp: dict) -> None:
     """Tableaux en Markdown, insérés tels quels dans le manuscrit et le supplément."""
     TABLES.mkdir(parents=True, exist_ok=True)
     g = ["none", "lower", "middle", "upper"]
@@ -194,6 +194,10 @@ def tables(p: dict, iii: dict, s: dict, d: dict) -> None:
     l = ["| Cause of death | Before age 70 | From age 70 | P for interaction |", "| --- | ---: | ---: | ---: |"]
     l += [f"| {n} | {rr(v['before_70'])} | {rr(v['after_70'])} | {v['interaction']['p']:.2f} |" for n, v in (("Cardiovascular disease", s["proportional_hazards"]["cvd"]), ("Accidents", s["proportional_hazards"]["accident"]), ("All causes", s["proportional_hazards"]["all_cause"]))]
     (TABLES / "tableS_ph.md").write_text("\n".join(l) + "\n", encoding="utf-8")
+    c, noms = comp["categories"], (("lower", "Lower third"), ("middle", "Middle third"), ("upper", "Upper third"))
+    l = ["| Red meat reported | Cardiovascular | Accidents | Ratio |", "| --- | ---: | ---: | ---: |", "| None (reference) | 1 | 1 | 1 |"]
+    l += [f"| {n} of consumers | {rr(c['hr'][k]['cvd'])} | {rr(c['hr'][k]['accident'])} | {rr(c['contrast'][k]['cvd - accident'])} |" for k, n in noms]
+    (TABLES / "tableS_categories.md").write_text("\n".join(l) + "\n", encoding="utf-8")
     from . import etude_donnees as D
     v = pd.read_csv(D.VALIDATION)
     l = ["| Food group | r, 2005-2006 | Mean difference, % | r, 2009-2010 | Mean difference, % |", "| --- | ---: | ---: | ---: | ---: |"]
@@ -220,7 +224,7 @@ def tout() -> None:
                    "figure3_specifications": specifications(pd.read_csv(E.SORTIES / "specifications.csv")), "figureS1_panel": panneau(s["panel"])}.items():
         f.savefig(FIGURES / f"{nom}.png")
         plt.close(f)
-    tables(p, iii, s, E.lire("description"))
+    tables(p, iii, s, E.lire("description"), E.lire("complements"))
 
 
 if __name__ == "__main__":

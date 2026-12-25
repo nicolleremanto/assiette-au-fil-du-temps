@@ -1,10 +1,22 @@
 # Journal des décisions
 
+## 25 décembre 2026 : seconde relecture de l'article
+
+Un relecteur a refait les calculs avec son propre code et retrouvé les chiffres. Ses remarques sur le texte étaient fondées :
+
+* **« Ne se réplique pas » se lisait « n'existe pas ».** Faux : le test n'avait que 47 % de puissance, et 1999-2004 (1,16 [0,85 ; 1,58]) contient le chiffre d'origine. On écrit maintenant « ni confirmé, ni exclu ». Nous avions
+  commis deux fois la même faute, dans les deux sens : trop croire à l'alerte, puis trop croire à sa disparition.
+* **La calibration n'agrandit pas tout du même facteur** : 7,9 pour le cœur, 10,0 pour les accidents, 12,3 pour l'écart. Le protocole l'annonçait à tort ; il reste inchangé, l'écart est déclaré.
+* **« Exclut un effet massif »** contredisait l'intervalle calibré. Supprimé.
+* **Deux études de Hamer mal résumées** : leurs estimations pour les accidents contiennent 1, et leurs conclusions divergent. Corrigé après relecture des résumés.
+* **Forme de la relation** : jamais examinée. Ajoutée après coup (catégories, terme quadratique), étiquetée comme telle ; rien de détectable, peu de puissance.
+* **Lectures déclarées** : `article/lectures.csv` dit, pour chaque référence, si le texte, le résumé ou la seule notice a été lu.
+
 ## 25 décembre 2026 : article et réplication
 
 **Résultat.** Verdict du protocole : non informatif. Rapport cœur/accidents 0,91 [0,70 ; 1,19] pour 100 g déclarés, 0,32 [0,02 ; 6,67] après calibration. Signes opposés dans les deux réplications.
 
-**Ce que la réplication a changé.** Le lien viande-accidents de 2005-2014 (1,42 ici ; 1,35 avec le modèle de l'article) ne se retrouve pas (p combiné 0,82). Nous en avions fait un « signal d'alarme » : c'était trop en dire pour 103 décès. README, notebook, méthode et figure 9 sont corrigés.
+**Ce que la réplication a changé.** Le lien viande-accidents de 2005-2014 (1,42 ici ; 1,35 avec le modèle de l'article) n'est pas confirmé (p combiné 0,82), sans être exclu. Nous en avions fait un « signal d'alarme » : c'était trop en dire pour 103 décès. README, notebook, méthode et figure 9 sont corrigés.
 
 | Décision | Raison |
 | --- | --- |

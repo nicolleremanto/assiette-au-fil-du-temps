@@ -105,7 +105,7 @@ corpulence et maladies. **Le modèle principal s'arrête avant ce dernier bloc**
 
 **Témoin positif.** Le tabac doit tuer : 2,05 [1,81 ; 2,33], et 14,4 pour les maladies respiratoires. Ce contrôle est bloquant.
 
-**Mise à jour.** Ce qui suit porte sur 2005-2014 et ne s'est **pas répliqué** dans deux échantillons neufs (article, p combiné 0,82). Le hasard est donc l'explication la plus simple.
+**Mise à jour.** Ce qui suit porte sur 2005-2014 et n'est **pas confirmé** par deux autres échantillons (article, p combiné 0,82). Ce test n'avait que 47 % de puissance pour l'effet d'origine, que l'intervalle de 1999-2004 contient (1,16 [0,85 ; 1,58] ; hétérogénéité p = 0,46). Ni le hasard ni la confusion résiduelle ne sont écartés.
 
 **Témoin négatif.** Les accidents ne devraient pas dépendre de la viande. Or : 1,42 [1,07 ; 1,88], sur 103 décès. Deux lectures, hasard ou confusion résiduelle, et la même
 conséquence : cela empêche de lire comme causales les associations plus faibles trouvées pour le cœur (1,13 [0,93 ; 1,37] avec les AVC ; 1,21 [0,99 ; 1,49] pour le cœur seul). Sans pondération, le lien avec les accidents vaut 1,34 [0,98 ; 1,81] : le signal d'alarme est lui-même fragile. Le témoin a été choisi avant de voir ce résultat, et il est rapporté parce qu'il gêne.
@@ -159,5 +159,5 @@ Le [protocole](protocole.md) fixe les choix ; le [supplément](../article/supple
 
 * **Deux causes, un contraste.** Un modèle de Cox par cause, sur les mêmes personnes. L'écart des deux coefficients reçoit son propre intervalle, avec leur covariance, tirée de l'influence de chaque personne sur chaque modèle.
 * **Erreur de mesure.** Deux rappels d'une même personne partagent son habitude, pas ses hasards : leur covariance donne la part de signal. L'apport déclaré est remplacé par l'habitude attendue. L'incertitude vient de 500 rééchantillonnages de grappes qui refont tout le calcul.
-* **Ce que la correction ne fait pas.** Elle multiplie les deux coefficients par le même facteur : elle élargit l'intervalle, sans rendre la comparaison plus puissante.
+* **Ce que la correction ne fait pas.** Elle agrandit les deux coefficients et leur écart par des facteurs proches, pas égaux : 7,9, 10,0 et 12,3 (6,2, 7,1 et 7,6 chez ceux qui ont deux rappels). Elle élargit l'intervalle sans guère gagner en puissance. Le protocole (6.5) parlait à tort d'un même facteur.
 * **Réponses manquantes.** Vingt jeux complétés, puis combinés par les règles de Rubin.

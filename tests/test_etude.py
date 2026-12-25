@@ -188,4 +188,15 @@ def test_une_affirmation_fausse_est_vue(monkeypatch):
     v = _article(monkeypatch)
     c = v.R.contexte()
     c["REP"] = c["REP"] | {"combined_p": 0.01}
-    assert not v.affirmations(c)["l'alarme des accidents n'est pas répliquée"]
+    assert not v.affirmations(c)["l'alarme des accidents n'est pas confirmée"]
+
+
+def test_puissance_de_la_replication():
+    from assiette import etude
+    c = lambda b, e: {"observed": {"hr": {"rouge": {"accident": {"beta": b, "erreur": e}}}, "deaths": {"accident": 100}}}
+    s = lambda b, e: {"main": c(b, e)["observed"]}
+    r = etude.puissance({"exploratory_2005_2014": c(0.0, 0.1), "replication_1999_2004": c(0.0, 0.1)}, s(0.0, 0.1))
+    assert r["power_stouffer"] == pytest.approx(0.05, abs=1e-3) and r["heterogeneity_p"] == pytest.approx(1)
+    r = etude.puissance({"exploratory_2005_2014": c(0.28, 0.1), "replication_1999_2004": c(0.28, 0.1 * 2 ** 0.5)}, s(0.28, 0.1 * 2 ** 0.5))
+    assert r["power_stouffer"] == pytest.approx(0.80, abs=0.01)       # 2,8 erreurs-types : 80 %
+    assert np.log(r["inverse_variance"]["rr"]) == pytest.approx(0.28)

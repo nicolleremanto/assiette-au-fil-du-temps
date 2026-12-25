@@ -254,7 +254,7 @@ def temoins(t: pd.DataFrame):
     axes[0].tick_params(axis="y", length=0)
     _habiller(fig, "En 2005-2014, la viande rouge « prédit » aussi les morts par accident",
               "Même modèle pour chaque cause de décès. En bleu, le témoin négatif : aucun mécanisme direct ne relie "
-              "l'assiette aux accidents. Ce lien ne se retrouve pas dans deux échantillons neufs : le hasard peut suffire. "
+              "l'assiette aux accidents. Deux autres échantillons ne le confirment pas, sans pouvoir l'exclure. "
               "AVC, respiratoire et accidents : cycles 2005-2014 seulement, les autres ne les codent pas", CDC)
     return fig
 

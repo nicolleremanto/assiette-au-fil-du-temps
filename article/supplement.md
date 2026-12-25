@@ -38,6 +38,11 @@ The protocol is `docs/protocole.md` in the repository (in French). The following
 9. **The comparison with death from respiratory disease in NHANES III** was not in the family corrected for multiplicity, which concerned the pooled sample. It is reported as a descriptive finding.
 10. **Exploratory estimates differ slightly from those quoted in the protocol**, because the article uses multiple imputation, detailed smoking and an energy criterion applied to each recall. The accident hazard ratio for 2005-2014 is 1.35 here and 1.42 in the protocol.
 
+11. **Calibration factors.** Section 6.5 of the protocol states that calibration divides β~CVD~, β~accident~ and Δ by the same factor. This is only approximate. The factors were 7.9, 10.0 and 12.3 (6.2, 7.1 and 7.6 with two recalls). The protocol file is unchanged.
+12. **Signs in the decision rule.** The protocol did not say whether the signs of Δ in the replication samples were to be calibrated. We used uncalibrated estimates, since NHANES III cannot be calibrated. The calibrated sign in 1999-2004 is the same, and the verdict does not depend on this choice.
+13. **Truncation in the food panel.** Intakes in Table S5 and Figure S1 were truncated at the 99th percentile. The protocol did not specify this.
+14. **Post hoc analyses after review:** categories and quadratic term (S10), power and heterogeneity of the replication, inverse-variance average.
+
 # S3. Deriving meat intake for 1999-2004
 
 **Table S2.** Intakes derived from individual foods with the 2005-2006 equivalents table, against official totals: same edition (2005-2006) and later edition (2009-2010, a test of version drift). First recall, all ages.
@@ -67,7 +72,7 @@ The two-part model combines a logistic model for eating red meat on a given day 
 
 # S5. All sensitivity analyses
 
-**Table S3.** Hazard ratios (95% CI) for unprocessed red meat. Per 100 g/2,000 kcal reported, unless "calibrated" (per 100 g/2,000 kcal of usual intake); NHANES III, per time per day. Intervals of calibrated rows are conditional on the calibration; bootstrap intervals are in the main text.
+**Table S3.** Hazard ratios (95% CI) for unprocessed red meat. Per 100 g/2,000 kcal reported, unless "calibrated" (per 100 g/2,000 kcal of usual intake); NHANES III, per time per day. Intervals of calibrated rows are conditional on the calibration; bootstrap intervals are in the main text. "Complete cases" requires all covariates of the main model; missing body mass index is ignored, because it is not in that model.
 
 | Analysis | Deaths (CVD/accident) | Cardiovascular | Accidents | Ratio |
 | --- | ---: | ---: | ---: | ---: |
@@ -106,7 +111,7 @@ The two-part model combines a logistic model for eating red meat on a given day 
 
 # S7. Other foods
 
-**Table S5.** Hazard ratio per standard deviation of each food, NHANES 1999-2014. Descriptive, without correction for multiplicity. Each model includes red and processed meat and the other dietary covariates.
+**Table S5.** Hazard ratio per standard deviation of each food, NHANES 1999-2014. Intakes truncated at the 99th percentile. Descriptive, without correction for multiplicity. Each model includes red and processed meat and the other dietary covariates.
 
 | Food, per SD | Cardiovascular | Accidents | Influenza, pneumonia | Chronic respiratory | Ratio CVD/accident |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -121,7 +126,7 @@ The two-part model combines a logistic model for eating red meat on a given day 
 | Whole grains | 1.03 (0.96 to 1.10) | 0.92 (0.77 to 1.11) | 1.02 (0.79 to 1.32) | 1.16 (1.02 to 1.31) | 1.11 (0.93 to 1.33) |
 | Added sugars | 0.99 (0.91 to 1.07) | 0.80 (0.66 to 0.97) | 0.97 (0.73 to 1.28) | 1.11 (0.95 to 1.31) | 1.23 (1.02 to 1.49) |
 
-![**Figure S1.** Hazard ratios per standard deviation of ten foods, for cardiovascular death and accidental death (NHANES 1999-2014). Bars are 95% confidence intervals. Red meat in orange.](figures/figureS1_panel.png)
+![**Figure S1.** Hazard ratios per standard deviation of ten foods, for cardiovascular death and accidental death (NHANES 1999-2014). Intakes truncated at the 99th percentile. Bars are 95% confidence intervals. Red meat in orange.](figures/figureS1_panel.png)
 
 # S8. Isocaloric substitution
 
@@ -139,7 +144,20 @@ The two-part model combines a logistic model for eating red meat on a given day 
 
 The curve crosses four adjustment sets (demographic and socioeconomic; plus smoking, alcohol and activity; plus the rest of the diet; plus body mass index and chronic disease), three exposure scales (density, energy residual, absolute amount), two treatments of extremes, three populations and two delays: 144 analyses. All are listed in `article/resultats/specifications.csv`. The specifications are strongly dependent, so the shares reported in the text are descriptions, not tests.
 
-# S10. STROBE checklist
+# S10. Shape of the association (post hoc)
+
+**Table S7.** Hazard ratios (95% CI) by category of reported red meat intake, against non-consumers, NHANES 1999-2014. Thirds of consumers; same covariates as the main model. Post hoc, decided after the main results were known.
+
+| Red meat reported | Cardiovascular | Accidents | Ratio |
+| --- | ---: | ---: | ---: |
+| None (reference) | 1 | 1 | 1 |
+| Lower third of consumers | 0.91 (0.79 to 1.05) | 0.71 (0.39 to 1.30) | 1.28 (0.69 to 2.38) |
+| Middle third of consumers | 0.98 (0.84 to 1.16) | 1.49 (0.95 to 2.36) | 0.66 (0.41 to 1.06) |
+| Upper third of consumers | 1.06 (0.88 to 1.29) | 1.25 (0.73 to 2.14) | 0.85 (0.48 to 1.53) |
+
+Many "non-consumers" are people who eat red meat but not on the recall days, so this contrast is attenuated like the linear one. A quadratic term added to the linear model gave P = 0.17 for cardiovascular and P = 0.21 for accidental death.
+
+# S11. STROBE checklist
 
 | Item | Where |
 | --- | --- |
@@ -159,7 +177,7 @@ The curve crosses four adjustment sets (demographic and socioeconomic; plus smok
 | 14 Descriptive data | Table 1 |
 | 15 Outcome data | Tables 1 and 2 |
 | 16 Main results | Results; Table 2; Figures 1 and 2 |
-| 17 Other analyses | Results; S5 to S9 |
+| 17 Other analyses | Results; S5 to S10 |
 | 18 Key results | Discussion, first paragraph |
 | 19 Limitations | Discussion: Strengths and limitations |
 | 20 Interpretation | Discussion |

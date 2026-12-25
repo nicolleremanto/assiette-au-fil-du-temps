@@ -15,8 +15,8 @@ sans connaissance en nutrition ni en statistiques. **Rien ici n'est un conseil m
 > reste à 1,42 [1,07 ; 1,88]. L'exclusion des deux premières années de suivi était aussi mal codée, et la puissance surestimée. La conclusion ne change pas (l'enquête ne peut pas
 > trancher), mais l'indice cardiovasculaire est plus faible qu'annoncé. Un contrôle bloquant et des tests empêchent désormais cette erreur. Détail dans le [journal](docs/journal.md).
 
-> **Suite, le même jour : l'alerte des accidents ne se réplique pas.** Refaite sur deux échantillons neufs, selon un [protocole](docs/protocole.md) écrit avant, l'association entre viande rouge et morts par accident disparaît
-> (p = 0,82). Nous l'avions lue comme un signe de mode de vie mal corrigé ; le hasard suffit à l'expliquer. La conclusion, elle, tient : l'enquête ne peut pas trancher. C'est l'objet d'un
+> **Suite, le même jour : l'alerte des accidents n'est pas confirmée, ni écartée.** Refaite sur deux autres échantillons, selon un [protocole](docs/protocole.md) écrit avant, l'association entre viande rouge et morts par accident n'est pas retrouvée
+> (p = 0,82). Mais ce test n'avait que 47 % de chances de la voir si elle était réelle : hasard et mode de vie mal corrigé restent tous deux possibles. La conclusion, elle, tient : l'enquête ne peut pas trancher. C'est l'objet d'un
 > [article](#larticle-et-sa-réplication).
 
 ## Sommaire
@@ -34,7 +34,7 @@ sans connaissance en nutrition ni en statistiques. **Rien ici n'est un conseil m
 
 ## En bref
 
-**Le régime a beaucoup changé, surtout par les huiles. Transformer un aliment l'appauvrit d'environ 30 % par calorie. Sur la viande rouge, nos
+**Le régime a beaucoup changé, surtout par les huiles. Les aliments transformés sont environ 30 % moins riches par calorie que les bruts de la même famille. Sur la viande rouge, nos
 données ne peuvent pas trancher, et nous montrons pourquoi** ; les grandes études publiées suggèrent un risque faible pour la viande rouge, plus net pour la
 charcuterie.
 
@@ -111,7 +111,7 @@ viande rouge continue d'augmenter.
 
 **Limites.** Poids de carcasse, os compris : le poids mangé est bien plus faible.
 
-### 3. Transformer appauvrit, par calorie
+### 3. Les aliments transformés sont moins riches, par calorie
 
 ![Densité en micronutriments selon le degré de transformation](reports/figures/03_densite_familles.png)
 
@@ -160,7 +160,7 @@ baisses de [6 à 38 %](https://pubmed.ncbi.nlm.nih.gov/15637215/), ou de [moiti�
 mécanisme direct évident ne l'explique. Soit c'est le hasard (103 décès), soit le modèle capte un mode de vie qu'on n'a pas su mesurer : travail physique, vie rurale, alcool. Dans les deux cas, on ne peut pas
 lire comme un effet de la viande les associations, plus faibles, trouvées pour le cœur : 1,21 [0,99 ; 1,49] pour le cœur seul, sur tous les cycles.
 
-**Depuis, nous avons vérifié.** Dans deux échantillons neufs, ce lien avec les accidents ne se retrouve pas : la lecture « hasard » l'emporte (voir [l'article](#larticle-et-sa-réplication)).
+**Depuis, nous avons vérifié.** Deux autres échantillons ne confirment pas ce lien avec les accidents. Ils ne l'excluent pas non plus : l'un d'eux donne 1,16 [0,85 ; 1,58], compatible avec l'absence de lien comme avec le chiffre d'origine (voir [l'article](#larticle-et-sa-réplication)).
 
 ![Effet retrouvé par le modèle quand on introduit un effet connu](reports/figures/10_injection.png)
 
@@ -214,7 +214,7 @@ par le rejoindre. Depuis le début des années 1980, le cancer y pèse plus que 
 
 Une seule question : dans cette enquête, le lien entre viande rouge et mort cardiovasculaire **se distingue-t-il** de celui observé avec les accidents, que la viande ne devrait pas provoquer ?
 
-Pour y répondre honnêtement, nous avons publié le [protocole](docs/protocole.md), règle de décision comprise, avant d'ouvrir deux échantillons neufs : NHANES 1999-2004 et NHANES III (1988-1994).
+Pour y répondre honnêtement, nous avons publié le [protocole](docs/protocole.md), règle de décision comprise, avant tout calcul d'association dans deux autres échantillons : NHANES 1999-2004 et NHANES III (1988-1994). Nous en connaissions déjà le nombre de décès par cause, les noms de variables et la part des aliments reconnus.
 
 ![Viande rouge, cœur et accidents dans chaque échantillon (figure de l'article, en anglais)](article/figures/figure1_samples.png)
 
@@ -227,7 +227,7 @@ Pour y répondre honnêtement, nous avons publié le [protocole](docs/protocole.
 | Réplication NHANES III (par fois et par jour) | 0,93 [0,82 ; 1,05] | 0,88 [0,46 ; 1,68] | 1,05 [0,54 ; 2,04] |
 
 **Ce qu'on en conclut.** Le résultat est *non informatif*, au sens fixé d'avance : les deux liens ne sont ni distincts, ni équivalents. À caractéristiques égales, l'habitude n'explique que 8 % de ce qu'une personne déclare un
-jour donné, 15 % avec deux jours. Une fois cette erreur corrigée, le rapport va de 0,02 à 6,67 : autant dire qu'on ne sait pas.
+jour donné, 15 % avec deux jours. Une fois cette erreur corrigée, le rapport va de 0,02 à 6,67 : autant dire qu'on ne sait pas. L'alerte des accidents n'est pas confirmée, mais la réplication manquait de puissance (47 %).
 
 **Ce qui nuance.** L'estimation pour le cœur dépasse 1 dans les 144 façons défendables de faire l'analyse, et l'intervalle exclut 1 pour le cœur seul jusqu'en 2018 (1,16 [1,01 ; 1,33]). Mais l'estimation pour les accidents est en médiane aussi forte (1,14
 contre 1,15).
@@ -299,7 +299,7 @@ tests/                    tests sur données fabriquées
 
 Par ordre de gravité :
 
-1. **La question de santé reste ouverte.** Notre enquête ne sépare pas le cœur des accidents et ne verrait pas un effet modéré. Il exclut seulement un effet massif.
+1. **La question de santé reste ouverte.** Notre enquête ne sépare pas le cœur des accidents et ne verrait pas un effet modéré.
 2. **Un ou deux jours de menus par personne**, déclarés de mémoire. L'âge est plafonné à 80 ans dans l'enquête, or un tiers des décès surviennent au-delà ; sans ces personnes, les conclusions tiennent (1,04 [0,94 ; 1,15]).
 3. **Des Américains et des aliments américains** pour tout ce qui concerne la santé et les micronutriments. La France n'est étudiée que pour le régime.
 4. **Disponible n'est pas mangé** dans les données de la FAO, et le total mondial de 1961-1963 est incomplet de 7 %.

@@ -29,7 +29,7 @@ def contexte() -> dict:
     p = j["principal"]
     c = {"P": p["pooled_1999_2014"], "E": p["exploratory_2005_2014"], "R1": p["replication_1999_2004"], "R2": j["nhanes3"], "tout": p,
          "B": j["bootstrap"], "S": j["sensibilite"], "V": j["sensibilite"]["variants"], "C": j["courbe"], "D": j["description"],
-         "X": j["decision"], "REP": j["replication"], "SPEC": pd.read_csv(RESULTATS / "specifications.csv"),
+         "X": j["decision"], "COMP": j["complements"], "CH": j["complements"]["accident_larger_by_choice"], "REP": j["replication"], "SPEC": pd.read_csv(RESULTATS / "specifications.csv"),
          "VAL": pd.read_csv(ICI.parent / "data/processed/etude_validation_viande.csv").set_index(["cycle", "aliment"]),
          "KCAL": pd.read_csv(ICI.parent / "data/processed/etude_kcal.csv").set_index("aliment")["kcal_par_g"],
          "FLUX": pd.read_csv(ICI.parent / "data/processed/etude_flux.csv").set_index("step"),

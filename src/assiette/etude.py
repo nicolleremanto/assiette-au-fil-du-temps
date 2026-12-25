@@ -445,7 +445,51 @@ def decision(p: dict, iii: dict, b: dict) -> dict:
             "detectable_ratio_calibrated": float(np.exp(k * b["calibrated_contrast"]["se"]))}
 
 
-ETAPES = ["donnees", "principal", "bootstrap", "sensibilite", "courbe", "conclusion"]
+# --- 7. Compléments décidés après relecture, donc après avoir vu les résultats -----------------------------------------------
+
+
+def _complement(args) -> dict:
+    t, jeu = args
+    x, b, causes = covariables(t, jeu), brute(t), ("cvd", "accident")
+    _, h = M.calibrer(*expositions(t), z_calibration(t, x), t["poids"])
+    deux = t["d_rouge_2"].notna()
+    tiers = pd.qcut(t["rouge"].where(t["rouge"] > 0), 3, labels=["lower", "middle", "upper"])
+    k = pd.DataFrame({n: (tiers == n).astype(float) for n in ("lower", "middle", "upper")})
+    carre = b.assign(carre=(b["rouge"] - b["rouge"].mean()) ** 2)
+    return {"categories": ajuster(t, k.join(b[["charcuterie"]]).join(x), causes, list(k)),
+            "quadratic": ajuster(t, carre.join(x), causes, ["rouge", "carre"]),
+            "all_observed": ajuster(t, b.join(x), causes, ["rouge"]), "all_calibrated": ajuster(t, h.join(x), causes, ["rouge"]),
+            "two_recalls_observed": ajuster(t[deux], b[deux].join(x[deux]), causes, ["rouge"]),
+            "two_recalls_calibrated": ajuster(t[deux], h[deux].join(x[deux]), causes, ["rouge"])}
+
+
+def puissance(p: dict, iii: dict) -> dict:
+    """Ce que la réplication pouvait voir : puissance si l'effet de 2005-2014 était le vrai, et désaccord réel."""
+    from scipy.stats import norm
+    e, a, b = (i["hr"]["rouge"]["accident"] for i in (p["exploratory_2005_2014"]["observed"], p["replication_1999_2004"]["observed"], iii["main"]))
+    n = np.sqrt([p["replication_1999_2004"]["observed"]["deaths"]["accident"], iii["main"]["deaths"]["accident"]])
+    attendu = float(n @ [e["beta"] / a["erreur"], e["beta"] / b["erreur"]] / np.sqrt((n ** 2).sum()))
+    w = np.array([1 / a["erreur"] ** 2, 1 / b["erreur"] ** 2])
+    m, s = float(w @ [a["beta"], b["beta"]] / w.sum()), float(w.sum() ** -0.5)
+    return {"power_stouffer": float(norm.sf(1.96 - attendu) + norm.cdf(-1.96 - attendu)),
+            "heterogeneity_p": float(2 * norm.sf(abs(e["beta"] - a["beta"]) / np.hypot(e["erreur"], a["erreur"]))),
+            "inverse_variance": {"rr": float(np.exp(m)), "bas": float(np.exp(m - 1.96 * s)), "haut": float(np.exp(m + 1.96 * s))}}
+
+
+def complements(pool) -> dict:
+    t = charger()
+    t = t[t["cycle"].isin(D.DETAILLES)].reset_index(drop=True)
+    r = list(pool.map(_complement, [(t, j) for j in imputations(t)]))
+    l = {k: lectures([i[k] for i in r]) for k in r[0]}
+    facteur = lambda k: {**{c: l[f"{k}_calibrated"]["hr"]["rouge"][c]["beta"] / l[f"{k}_observed"]["hr"]["rouge"][c]["beta"] for c in ("cvd", "accident")},
+                         "contrast": l[f"{k}_calibrated"]["contrast"]["rouge"]["cvd - accident"]["beta"] / l[f"{k}_observed"]["contrast"]["rouge"]["cvd - accident"]["beta"]}
+    s = pd.read_csv(SORTIES / "specifications.csv")
+    s["plus_fort"] = s["accident_rr"] > s["cvd_rr"]
+    return {**l, "multipliers": {k: facteur(k) for k in ("all", "two_recalls")}, **puissance(lire("principal"), lire("nhanes3")),
+            "accident_larger_by_choice": {c: {str(k): float(v) for k, v in s.groupby(c)["plus_fort"].mean().items()} for c in ("adjustment", "scale", "extremes", "population", "delay_months")}}
+
+
+ETAPES = ["donnees", "principal", "bootstrap", "sensibilite", "courbe", "conclusion", "complements"]
 
 
 def main(arguments=None) -> int:
@@ -474,6 +518,8 @@ def main(arguments=None) -> int:
                 ecrire("courbe", courbe(pool))
             elif e == "conclusion":
                 ecrire("decision", decision(lire("principal"), lire("nhanes3"), lire("bootstrap")))
+            elif e == "complements":
+                ecrire("complements", complements(pool))
             print(f"[{e}] {time.perf_counter() - debut:.0f} s", flush=True)
     return 0
 
