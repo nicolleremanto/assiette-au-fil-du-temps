@@ -30,7 +30,7 @@ The protocol is `docs/protocole.md` in the repository (in French). The following
 11. **Calibration factors.** Section 6.5 of the protocol states that calibration divides β~CVD~, β~accident~ and Δ by the same factor. This is only approximate. The factors were <<f"{COMP['multipliers']['all']['cvd']:.1f}">>, <<f"{COMP['multipliers']['all']['accident']:.1f}">> and <<f"{COMP['multipliers']['all']['contrast']:.1f}">> (<<f"{COMP['multipliers']['two_recalls']['cvd']:.1f}">>, <<f"{COMP['multipliers']['two_recalls']['accident']:.1f}">> and <<f"{COMP['multipliers']['two_recalls']['contrast']:.1f}">> with two recalls). The protocol file is unchanged.
 12. **Signs in the decision rule.** The protocol did not say whether the signs of Δ in the replication samples were to be calibrated. We used uncalibrated estimates, since NHANES III cannot be calibrated. The calibrated sign in 1999-2004 is the same, and the verdict does not depend on this choice.
 13. **Truncation in the food panel.** Intakes in Table S5 and Figure S1 were truncated at the 99th percentile. The protocol did not specify this.
-14. **Post hoc analyses after review:** categories and quadratic term (S10), power and heterogeneity of the replication, inverse-variance average.
+14. **Post hoc analyses after internal pre-submission review:** categories and quadratic term (S10), power and heterogeneity of the replication, inverse-variance average.
 
 # S3. Deriving meat intake for 1999-2004
 
